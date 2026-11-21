@@ -1423,8 +1423,8 @@
               </label>
               <select id="aiSettingsModel" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-400">
                 <option value="gemini-3.8-flash">gemini-3.8-flash (Recommended)</option>
-                <option value="gemini-3.6-flash">gemini-3.6-flash (Fast)</option>
-                <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (Legacy)</option>
+                <option value="gemini-3.6-flash">gemini-3.6-flash (Fast Backup)</option>
+                <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (High-Throughput Backup)</option>
               </select>
               <p class="text-[11px] text-slate-500 mt-1">
                 Supports PNG, JPG, WEBP screenshots and PDF files natively.
@@ -9972,6 +9972,59 @@ function upsertSheetRows(ss, sheetName, headers, incomingRows) {
       showToast('Gemini AI Importer settings saved!', 'success');
     }
 
+    const AI_FALLBACK_MODEL_CHAIN = ['gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-3.5-flash-lite'];
+
+    function shouldFallbackGeminiError(status, errMsg) {
+      const msg = String(errMsg || '').toLowerCase();
+      if (status === 401 || status === 403 || msg.includes('api key not valid') || msg.includes('invalid api key')) {
+        return false;
+      }
+      return (
+        status === 429 || status === 500 || status === 502 || status === 503 || status === 504 || status === 404 ||
+        msg.includes('high demand') || msg.includes('overloaded') || msg.includes('unavailable') ||
+        msg.includes('no longer available') || msg.includes('not found') || msg.includes('temporarily') ||
+        msg.includes('resource exhausted') || msg.includes('rate limit')
+      );
+    }
+
+    async function callGeminiWithFallback(apiKey, preferredModel, payload, onStatusUpdate) {
+      const chain = [preferredModel, ...AI_FALLBACK_MODEL_CHAIN].filter((m, idx, arr) => m && arr.indexOf(m) === idx);
+      let lastError = null;
+      for (let i = 0; i < chain.length; i++) {
+        const currentModel = chain[i];
+        if (i > 0 && typeof onStatusUpdate === 'function') {
+          onStatusUpdate('Switching to ' + currentModel + ' (auto-fallback)...');
+        }
+        try {
+          const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(currentModel) + ':generateContent?key=' + encodeURIComponent(apiKey);
+          const resp = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          const data = await resp.json();
+          if (resp.ok) {
+            return { data: data, usedModel: currentModel, fellBack: i > 0 };
+          }
+          const errMsg = (data && data.error && data.error.message) ? data.error.message : ('HTTP ' + resp.status);
+          lastError = new Error(errMsg);
+          if (i < chain.length - 1 && shouldFallbackGeminiError(resp.status, errMsg)) {
+            await new Promise(r => setTimeout(r, 500));
+            continue;
+          }
+          throw lastError;
+        } catch (err) {
+          lastError = err;
+          if (i < chain.length - 1 && shouldFallbackGeminiError(0, err && err.message)) {
+            await new Promise(r => setTimeout(r, 500));
+            continue;
+          }
+          throw err;
+        }
+      }
+      throw lastError || new Error('All Gemini models are currently busy. Please try again in a moment.');
+    }
+
     async function testGeminiApiConnection() {
       const keyEl = document.getElementById('aiSettingsApiKey');
       const modelEl = document.getElementById('aiSettingsModel');
@@ -9984,21 +10037,20 @@ function upsertSheetRows(ss, sheetName, headers, incomingRows) {
       }
       if (msgEl) msgEl.innerHTML = '<span class="text-indigo-600">Testing connection to ' + escapeHtml(model) + '...</span>';
       try {
-        const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent?key=' + encodeURIComponent(apiKey);
-        const resp = await fetch(url, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
+        const res = await callGeminiWithFallback(
+          apiKey,
+          model,
+          {
             contents: [{ parts: [{ text: 'Reply with OK' }] }],
             generationConfig: { maxOutputTokens: 10 }
-          })
-        });
-        const data = await resp.json();
-        if (!resp.ok) {
-          throw new Error((data && data.error && data.error.message) ? data.error.message : ('HTTP ' + resp.status));
-        }
-        if (msgEl) msgEl.innerHTML = '<span class="text-emerald-700 font-bold">✓ Connected successfully to ' + escapeHtml(model) + '!</span>';
-        showToast('Gemini API connection verified!', 'success');
+          },
+          function(statusMsg) {
+            if (msgEl) msgEl.innerHTML = '<span class="text-amber-700">' + escapeHtml(statusMsg) + '</span>';
+          }
+        );
+        const note = res.fellBack ? ' (via auto-fallback)' : '';
+        if (msgEl) msgEl.innerHTML = '<span class="text-emerald-700 font-bold">✓ Connected successfully to ' + escapeHtml(res.usedModel) + note + '!</span>';
+        showToast('Gemini API connected (' + res.usedModel + ')!', 'success');
       } catch (err) {
         if (msgEl) msgEl.innerHTML = '<span class="text-rose-600 font-semibold">✕ Connection failed: ' + escapeHtml(err.message || String(err)) + '</span>';
       }
@@ -10292,33 +10344,33 @@ function upsertSheetRows(ss, sheetName, headers, incomingRows) {
           '}'
         ].join('\n');
 
-        const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(cfg.model) + ':generateContent?key=' + encodeURIComponent(cfg.apiKey);
-        const resp = await fetch(url, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            contents: [{
-              parts: [
-                { text: promptText },
-                {
-                  inline_data: {
-                    mime_type: aiSelectedFile.mimeType,
-                    data: aiSelectedFile.base64Data
-                  }
+        const payload = {
+          contents: [{
+            parts: [
+              { text: promptText },
+              {
+                inline_data: {
+                  mime_type: aiSelectedFile.mimeType,
+                  data: aiSelectedFile.base64Data
                 }
-              ]
-            }],
-            generationConfig: {
-              temperature: 0.1,
-              responseMimeType: 'application/json'
-            }
-          })
-        });
+              }
+            ]
+          }],
+          generationConfig: {
+            temperature: 0.1,
+            responseMimeType: 'application/json'
+          }
+        };
 
-        const data = await resp.json();
-        if (!resp.ok) {
-          throw new Error((data && data.error && data.error.message) ? data.error.message : ('Gemini API returned HTTP ' + resp.status));
-        }
+        const aiResult = await callGeminiWithFallback(
+          cfg.apiKey,
+          cfg.model,
+          payload,
+          function(statusMsg) {
+            if (btnText) btnText.textContent = statusMsg;
+          }
+        );
+        const data = aiResult.data;
 
         const rawText = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts
           ? data.candidates[0].content.parts.map(p => p.text || '').join('')
@@ -10343,7 +10395,7 @@ function upsertSheetRows(ss, sheetName, headers, incomingRows) {
         if (srcName) srcName.textContent = aiSelectedFile.name;
 
         renderAiDraftReviewUI();
-        showToast('Recipe extracted! Please review matches and confirm.', 'success');
+        showToast(aiResult.fellBack ? ('Recipe extracted using ' + aiResult.usedModel + ' (auto-fallback)! Please review and confirm.') : ('Recipe extracted with ' + aiResult.usedModel + '! Please review matches and confirm.'), 'success');
       } catch (err) {
         showAiExtractError('Extraction failed: ' + (err.message || String(err)));
       } finally {
