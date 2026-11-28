@@ -5530,15 +5530,32 @@ function upsertSheetRows(ss, sheetName, headers, incomingRows) {
           <div class="space-y-2">
             ${step.items.map((it, iIdx) => `
               <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center bg-white p-2.5 rounded-xl border border-slate-200/80 animate-row-in">
-                <div class="sm:col-span-6">
+                <div class="sm:col-span-6 relative">
                   <label class="block text-[10px] font-bold uppercase text-slate-400">Ingredient</label>
-                  <select onchange="updateModalStepItem(${sIdx}, ${iIdx}, 'ingId', this.value)" class="w-full px-2.5 py-1.5 text-xs sm:text-sm border border-slate-200 rounded-lg bg-white font-medium">
-                    ${state.ingredients.map(ing => `
-                      <option value="${ing.id}" ${ing.id === it.ingId ? 'selected' : ''}>
-                        ${escapeHtml(ing.name)} — Rate: ₹${ing.price}/${ing.unit}
-                      </option>
-                    `).join('')}
-                  </select>
+                  ${(() => {
+                    const selIng = getIngredientById(it.ingId);
+                    const selLabel = selIng ? `${selIng.name} — Rate: ₹${selIng.price}/${selIng.unit}` : '';
+                    return `
+                      <div class="relative">
+                        <input
+                          type="text"
+                          id="ingSearch_${sIdx}_${iIdx}"
+                          value="${escapeHtml(selLabel)}"
+                          placeholder="🔍 Search ingredient..."
+                          autocomplete="off"
+                          onfocus="openModalIngDropdown(${sIdx}, ${iIdx}, true)"
+                          oninput="filterModalIngDropdown(${sIdx}, ${iIdx}, this.value)"
+                          onblur="closeModalIngDropdownDelayed(${sIdx}, ${iIdx})"
+                          class="w-full px-2.5 py-1.5 pr-7 text-xs sm:text-sm border border-slate-200 rounded-lg bg-white font-medium focus:outline-none focus:ring-2 focus:ring-orange-400"
+                        />
+                        <span class="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs">▾</span>
+                        <div
+                          id="ingDropdown_${sIdx}_${iIdx}"
+                          class="hidden absolute left-0 right-0 mt-1 max-h-56 overflow-y-auto bg-white border border-slate-200 rounded-xl shadow-xl z-50 divide-y divide-slate-100"
+                        ></div>
+                      </div>
+                    `;
+                  })()}
                 </div>
                 <div class="sm:col-span-3">
                   <label class="block text-[10px] font-bold uppercase text-slate-400">Standard Qty</label>
@@ -5577,6 +5594,61 @@ function upsertSheetRows(ss, sheetName, headers, incomingRows) {
       }
     }
 
+function openModalIngDropdown(sIdx, iIdx, selectAll) {
+      const inp = document.getElementById(`ingSearch_${sIdx}_${iIdx}`);
+      if (inp && selectAll) inp.select();
+      filterModalIngDropdown(sIdx, iIdx, '');
+    }
+
+    function filterModalIngDropdown(sIdx, iIdx, query) {
+      const dd = document.getElementById(`ingDropdown_${sIdx}_${iIdx}`);
+      if (!dd) return;
+      const q = String(query || '').trim().toLowerCase();
+      const currentIngId = modalRecipeDraft?.[sIdx]?.items?.[iIdx]?.ingId || '';
+      const matches = (state.ingredients || []).filter(ing =>
+        !q || String(ing.name || '').toLowerCase().includes(q)
+      );
+
+      if (matches.length === 0) {
+        dd.innerHTML = `<div class="px-3 py-2 text-xs text-slate-400 italic">No matching ingredient found</div>`;
+      } else {
+        dd.innerHTML = matches.map(ing => {
+          const isSel = ing.id === currentIngId;
+          return `
+            <button
+              type="button"
+              onmousedown="selectModalStepIngredient(${sIdx}, ${iIdx}, '${escapeHtml(ing.id)}')"
+              class="w-full text-left px-3 py-2 text-xs sm:text-sm hover:bg-orange-50 flex items-center justify-between gap-2 ${isSel ? 'bg-orange-100/80 font-bold text-orange-900' : 'text-slate-700'}"
+            >
+              <span class="truncate">${escapeHtml(ing.name)}</span>
+              <span class="text-[11px] text-slate-500 shrink-0">₹${ing.price}/${escapeHtml(ing.unit)}</span>
+            </button>
+          `;
+        }).join('');
+      }
+      dd.classList.remove('hidden');
+    }
+
+    function selectModalStepIngredient(sIdx, iIdx, ingId) {
+      updateModalStepItem(sIdx, iIdx, 'ingId', ingId);
+      const ing = getIngredientById(ingId);
+      const inp = document.getElementById(`ingSearch_${sIdx}_${iIdx}`);
+      const dd = document.getElementById(`ingDropdown_${sIdx}_${iIdx}`);
+      if (inp && ing) inp.value = `${ing.name} — Rate: ₹${ing.price}/${ing.unit}`;
+      if (dd) dd.classList.add('hidden');
+    }
+
+    function closeModalIngDropdownDelayed(sIdx, iIdx) {
+      setTimeout(() => {
+        const dd = document.getElementById(`ingDropdown_${sIdx}_${iIdx}`);
+        if (dd) dd.classList.add('hidden');
+        const ingId = modalRecipeDraft?.[sIdx]?.items?.[iIdx]?.ingId;
+        const ing = getIngredientById(ingId);
+        const inp = document.getElementById(`ingSearch_${sIdx}_${iIdx}`);
+        if (inp && ing) inp.value = `${ing.name} — Rate: ₹${ing.price}/${ing.unit}`;
+      }, 150);
+    }
+    
     function addRecipeModalStep() {
       if (!modalRecipeDraft) return;
       modalRecipeDraft.push({
