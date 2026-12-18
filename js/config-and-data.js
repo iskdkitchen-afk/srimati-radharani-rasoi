@@ -381,6 +381,6 @@ function normalizeUamConfig(rawUam) {
   return def;
 }
 
-let state = loadState();
+let state = null;
 let modalRecipeDraft = null;
 
