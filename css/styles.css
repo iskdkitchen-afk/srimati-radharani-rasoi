@@ -164,14 +164,15 @@ body {
 @media print {
   @page {
     size: A4 landscape;
-    margin: 8mm;
+    margin: 6mm 7mm;
   }
   html, body {
     width: 100% !important;
     max-width: 100% !important;
     background: #ffffff !important;
-    color: #000000 !important;
-    font-size: 10.5px !important;
+    color: #0f172a !important;
+    font-size: 14.5px !important;
+    line-height: 1.45 !important;
     overflow: visible !important;
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
@@ -193,18 +194,64 @@ body {
     max-height: none !important;
     opacity: 1 !important;
   }
+  /* Remove nested outer card padding/borders so tables use the full A4 width */
+  #dailyRecipesOutput > .glass-card,
+  #dailyRecipesOutput > div {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    border-radius: 0 !important;
+  }
+  #dailyRecipesOutput .a4-avoid-break {
+    border: 1.5px solid #94a3b8 !important;
+    border-radius: 10px !important;
+    margin-bottom: 14px !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+  }
+  #dailyRecipesOutput .a4-avoid-break > button {
+    padding: 10px 14px !important;
+  }
+  #dailyRecipesOutput .a4-avoid-break h4 {
+    font-size: 19px !important;
+    line-height: 1.25 !important;
+    font-weight: 800 !important;
+    color: #0f172a !important;
+  }
+  /* Make store requisition & department breakdown crisp and easy to read */
+  #dailyRecipesOutput .text-xs {
+    font-size: 12.5px !important;
+    line-height: 1.4 !important;
+  }
+  #dailyRecipesOutput .text-\[10px\],
+  #dailyRecipesOutput .text-\[11px\] {
+    font-size: 11px !important;
+    line-height: 1.35 !important;
+  }
+  #dailyRecipesOutput .text-sm {
+    font-size: 14px !important;
+    line-height: 1.45 !important;
+  }
+  #dailyRecipesOutput .text-base,
+  #dailyRecipesOutput .text-lg {
+    font-size: 16px !important;
+    line-height: 1.3 !important;
+  }
   .modern-table-wrap, .overflow-x-auto {
     overflow: visible !important;
     max-width: 100% !important;
     width: 100% !important;
     box-shadow: none !important;
+    border-radius: 6px !important;
   }
   .sheet-table {
     width: 100% !important;
     max-width: 100% !important;
     table-layout: auto !important;
     border-collapse: collapse !important;
-    font-size: 10px !important;
+    font-size: 13.5px !important;
+    line-height: 1.5 !important;
   }
   /* Prevent tfoot from repeating on every page of a multi-page recipe; only show at the very end of the recipe! */
   .sheet-table tfoot, tfoot {
@@ -226,14 +273,44 @@ body {
     page-break-inside: avoid !important;
     break-inside: avoid !important;
   }
-  .sheet-table th, .sheet-table td {
-    border: 1px solid #cbd5e1 !important;
-    padding: 4px 6px !important;
+  .sheet-table th {
+    border: 1.5px solid #64748b !important;
+    background: #f1f5f9 !important;
+    color: #0f172a !important;
+    font-size: 12px !important;
+    font-weight: 800 !important;
+    padding: 7px 9px !important;
+    min-width: 0 !important;
     word-break: break-word !important;
     white-space: normal !important;
   }
-  .sheet-table th {
-    min-width: 0 !important;
+  .sheet-table td {
+    border: 1px solid #94a3b8 !important;
+    color: #0f172a !important;
+    font-size: 13.5px !important;
+    padding: 7px 9px !important;
+    word-break: break-word !important;
+    white-space: normal !important;
+  }
+  /* Left-align Hindi/English cooking steps and give comfortable reading size */
+  .sheet-table .hindi-text {
+    font-size: 14px !important;
+    line-height: 1.6 !important;
+    text-align: left !important;
+    color: #0f172a !important;
+    padding: 8px 11px !important;
+  }
+  /* Highlight Cook Now quantities so cooks spot exact measurements instantly */
+  .sheet-table td.text-orange-900,
+  .sheet-table td.text-orange-700 {
+    font-size: 14.5px !important;
+    font-weight: 800 !important;
+    color: #9a3412 !important;
+  }
+  .sheet-table tfoot td {
+    font-size: 13.5px !important;
+    font-weight: 800 !important;
+    padding: 8px 10px !important;
   }
   .sheet-table input, .sheet-table select {
     border: none !important;
