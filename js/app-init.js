@@ -1,6 +1,7 @@
 // =========================================================================
 // INITIAL WELCOMING ANIMATION & SOOTHING DEVOTIONAL MUSIC (Fresh Open Only)
 // =========================================================================
+state = loadState();
 let welcomeStageTimers = [];
 
 function dismissWelcomeScreenNow() {
