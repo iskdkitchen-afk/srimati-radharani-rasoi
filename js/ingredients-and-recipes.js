@@ -1,11 +1,47 @@
 // =========================================================================
 // TAB 1: INGREDIENTS LIST FUNCTIONS
 // =========================================================================
+let ingCurrentPage = 1;
+let ingPageSize = 15;
+let lastIngFilterKey = '';
+
+function setIngredientsPage(page) {
+  ingCurrentPage = Math.max(1, Number(page) || 1);
+  renderIngredientsTab();
+}
+
+function setIngredientsPageSize(size) {
+  ingPageSize = Number(size) || 15;
+  ingCurrentPage = 1;
+  renderIngredientsTab();
+}
+
+function buildCompactPageList(currentPage, totalPages) {
+  if (totalPages <= 7) {
+    return Array.from({ length: totalPages }, (_, i) => i + 1);
+  }
+  const pages = [1];
+  const start = Math.max(2, currentPage - 1);
+  const end = Math.min(totalPages - 1, currentPage + 1);
+  if (start > 2) pages.push('...');
+  for (let p = start; p <= end; p++) pages.push(p);
+  if (end < totalPages - 1) pages.push('...');
+  pages.push(totalPages);
+  return pages;
+}
+
 function renderIngredientsTab() {
   const tbody = document.getElementById('ingredientsTableBody');
+  const pagBar = document.getElementById('ingredientsPaginationBar');
   if (!tbody) return;
   const q = (document.getElementById('ingSearchInput')?.value || '').trim().toLowerCase();
   const unitFilter = document.getElementById('ingUnitFilter')?.value || 'ALL';
+
+  const filterKey = `${q}||${unitFilter}`;
+  if (filterKey !== lastIngFilterKey) {
+    ingCurrentPage = 1;
+    lastIngFilterKey = filterKey;
+  }
 
   const filtered = state.ingredients.filter(item => {
     const matchesQ = !q || item.name.toLowerCase().includes(q);
@@ -21,12 +57,23 @@ function renderIngredientsTab() {
         </td>
       </tr>
     `;
+    if (pagBar) pagBar.innerHTML = `<span class="text-slate-400">Showing 0 ingredients</span>`;
     return;
   }
 
-  tbody.innerHTML = filtered.map((item, idx) => `
+  const totalItems = filtered.length;
+  const effectivePageSize = ingPageSize >= 9999 ? totalItems : ingPageSize;
+  const totalPages = Math.max(1, Math.ceil(totalItems / effectivePageSize));
+  if (ingCurrentPage > totalPages) ingCurrentPage = totalPages;
+  if (ingCurrentPage < 1) ingCurrentPage = 1;
+
+  const startIdx = (ingCurrentPage - 1) * effectivePageSize;
+  const endIdx = Math.min(startIdx + effectivePageSize, totalItems);
+  const pageItems = filtered.slice(startIdx, endIdx);
+
+  tbody.innerHTML = pageItems.map((item, idx) => `
     <tr class="hover:bg-orange-50/40 transition-colors duration-150 animate-row-in">
-      <td class="py-3.5 px-5 text-slate-400 font-medium">${idx + 1}</td>
+      <td class="py-3.5 px-5 text-slate-400 font-medium">${startIdx + idx + 1}</td>
       <td class="py-3.5 px-5 font-bold text-slate-800">${escapeHtml(item.name)}</td>
       <td class="py-3.5 px-5 text-center">
         <span class="inline-flex items-center justify-center px-3 py-1 rounded-full text-xs font-bold bg-slate-100/90 text-slate-700 border border-slate-200/80 min-w-[42px]">
@@ -48,6 +95,31 @@ function renderIngredientsTab() {
       </td>
     </tr>
   `).join('');
+
+  if (pagBar) {
+    const pages = buildCompactPageList(ingCurrentPage, totalPages);
+    pagBar.innerHTML = `
+      <div class="flex flex-wrap items-center gap-3 text-slate-600 font-medium">
+        <span>Showing <strong class="text-slate-900">${startIdx + 1}–${endIdx}</strong> of <strong class="text-slate-900">${totalItems}</strong></span>
+        <select onchange="setIngredientsPageSize(this.value)" class="px-2.5 py-1 text-xs font-semibold bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-400">
+          ${[15, 25, 50, 100].map(sz => `<option value="${sz}" ${ingPageSize === sz ? 'selected' : ''}>${sz} / page</option>`).join('')}
+          <option value="9999" ${ingPageSize >= 9999 ? 'selected' : ''}>Show All</option>
+        </select>
+      </div>
+      <div class="flex items-center gap-1">
+        <button type="button" onclick="setIngredientsPage(${ingCurrentPage - 1})" ${ingCurrentPage <= 1 ? 'disabled' : ''} class="px-2.5 py-1 rounded-lg border border-slate-200 bg-white text-slate-700 font-semibold hover:bg-orange-50 disabled:opacity-40 disabled:cursor-not-allowed transition">
+          ← Prev
+        </button>
+        ${pages.map(p => p === '...'
+          ? `<span class="px-1.5 text-slate-400">…</span>`
+          : `<button type="button" onclick="setIngredientsPage(${p})" class="min-w-[30px] px-2 py-1 rounded-lg font-bold transition ${p === ingCurrentPage ? 'bg-orange-600 text-white shadow-2xs' : 'bg-white border border-slate-200 text-slate-700 hover:bg-orange-50'}">${p}</button>`
+        ).join('')}
+        <button type="button" onclick="setIngredientsPage(${ingCurrentPage + 1})" ${ingCurrentPage >= totalPages ? 'disabled' : ''} class="px-2.5 py-1 rounded-lg border border-slate-200 bg-white text-slate-700 font-semibold hover:bg-orange-50 disabled:opacity-40 disabled:cursor-not-allowed transition">
+          Next →
+        </button>
+      </div>
+    `;
+  }
 }
 
 function quickAddIngredient() {
@@ -221,8 +293,19 @@ function deleteIngredient(ingId) {
 // =========================================================================
 // TAB 2: RECIPES FUNCTIONS (Beautified Curved Light-Bordered Table)
 // =========================================================================
+let recipeCurrentPage = 1;
+const RECIPE_PAGE_SIZE = 10;
+let lastRecipeSearchKey = '';
+
+function setRecipesPage(page) {
+  recipeCurrentPage = Math.max(1, Number(page) || 1);
+  renderRecipesTab();
+}
+
 function renderRecipesTab() {
   const listEl = document.getElementById('recipeSelectorList');
+  const pagBar = document.getElementById('recipesPaginationBar');
+  const countBadge = document.getElementById('recipeSidebarCountBadge');
   const container = document.getElementById('activeRecipeContainer');
   if (!listEl || !container) return;
 
@@ -230,24 +313,67 @@ function renderRecipesTab() {
     state.selectedRecipeId = state.recipes[0].id;
   }
 
-  listEl.innerHTML = state.recipes.map(r => {
-    const isSelected = r.id === state.selectedRecipeId;
-    return `
-      <button onclick="selectRecipe('${r.id}')" class="w-full text-left px-3.5 py-2.5 rounded-xl transition-all duration-200 flex items-center justify-between gap-2 ${
-        isSelected
-          ? 'bg-gradient-to-r from-orange-600 to-amber-600 text-white font-bold shadow-xs scale-[1.01]'
-          : 'hover:bg-orange-50/70 text-slate-700 font-medium'
-      }">
-        <div class="truncate">
-          <div class="text-sm truncate">${escapeHtml(r.name)}</div>
-          <div class="text-[11px] ${isSelected ? 'text-orange-100' : 'text-slate-400'}">
-            Std Yield: ${formatNum(r.stdYield)} ${escapeHtml(r.yieldUnit)} • Serving: ${formatNum(r.servingQty)} ${escapeHtml(r.servingUnit)}
+  const q = (document.getElementById('recipeSidebarSearchInput')?.value || '').trim().toLowerCase();
+  if (q !== lastRecipeSearchKey) {
+    recipeCurrentPage = 1;
+    lastRecipeSearchKey = q;
+  }
+
+  const filteredRecipes = state.recipes.filter(r =>
+    !q || String(r.name || '').toLowerCase().includes(q)
+  );
+
+  if (countBadge) {
+    countBadge.textContent = `${filteredRecipes.length} total`;
+  }
+
+  const totalRecipes = filteredRecipes.length;
+  const totalPages = Math.max(1, Math.ceil(totalRecipes / RECIPE_PAGE_SIZE));
+  if (recipeCurrentPage > totalPages) recipeCurrentPage = totalPages;
+  if (recipeCurrentPage < 1) recipeCurrentPage = 1;
+
+  const startIdx = (recipeCurrentPage - 1) * RECIPE_PAGE_SIZE;
+  const endIdx = Math.min(startIdx + RECIPE_PAGE_SIZE, totalRecipes);
+  const pageRecipes = filteredRecipes.slice(startIdx, endIdx);
+
+  if (pageRecipes.length === 0) {
+    listEl.innerHTML = `<div class="py-6 text-center text-xs text-slate-400">No recipes match "${escapeHtml(q)}".</div>`;
+  } else {
+    listEl.innerHTML = pageRecipes.map(r => {
+      const isSelected = r.id === state.selectedRecipeId;
+      return `
+        <button onclick="selectRecipe('${r.id}')" class="w-full text-left px-3.5 py-2.5 rounded-xl transition-all duration-200 flex items-center justify-between gap-2 ${
+          isSelected
+            ? 'bg-gradient-to-r from-orange-600 to-amber-600 text-white font-bold shadow-xs scale-[1.01]'
+            : 'hover:bg-orange-50/70 text-slate-700 font-medium'
+        }">
+          <div class="truncate">
+            <div class="text-sm truncate">${escapeHtml(r.name)}</div>
+            <div class="text-[11px] ${isSelected ? 'text-orange-100' : 'text-slate-400'}">
+              Std Yield: ${formatNum(r.stdYield)} ${escapeHtml(r.yieldUnit)} • Serving: ${formatNum(r.servingQty)} ${escapeHtml(r.servingUnit)}
+            </div>
           </div>
-        </div>
-        <span class="text-xs">→</span>
-      </button>
-    `;
-  }).join('');
+          <span class="text-xs">→</span>
+        </button>
+      `;
+    }).join('');
+  }
+
+  if (pagBar) {
+    if (totalRecipes <= RECIPE_PAGE_SIZE) {
+      pagBar.innerHTML = `<span class="text-[11px] text-slate-400">Showing ${totalRecipes} recipe${totalRecipes === 1 ? '' : 's'}</span>`;
+    } else {
+      pagBar.innerHTML = `
+        <button type="button" onclick="setRecipesPage(${recipeCurrentPage - 1})" ${recipeCurrentPage <= 1 ? 'disabled' : ''} class="px-2.5 py-1 rounded-lg border border-slate-200 bg-white text-slate-700 font-semibold hover:bg-orange-50 disabled:opacity-40 disabled:cursor-not-allowed transition">
+          ← Prev
+        </button>
+        <span class="text-[11px] font-bold text-slate-500">Page ${recipeCurrentPage} / ${totalPages}</span>
+        <button type="button" onclick="setRecipesPage(${recipeCurrentPage + 1})" ${recipeCurrentPage >= totalPages ? 'disabled' : ''} class="px-2.5 py-1 rounded-lg border border-slate-200 bg-white text-slate-700 font-semibold hover:bg-orange-50 disabled:opacity-40 disabled:cursor-not-allowed transition">
+          Next →
+        </button>
+      `;
+    }
+  }
 
   const recipe = getRecipeById(state.selectedRecipeId);
   if (!recipe) {
