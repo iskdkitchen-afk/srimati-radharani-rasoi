@@ -1,0 +1,2124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Śrīmatī Rādhārāṇī kī Rasoī — ISKCON Kitchen Management</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Great+Vibes&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Tangerine:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="min-h-screen flex flex-col relative selection:bg-orange-100 selection:text-orange-900">
+
+  <!-- ================================================================= -->
+  <!-- SACRED BACKGROUND LAYER (Srimati Radharani Darshan — Never Stretched) -->
+  <!-- ================================================================= -->
+    <!-- ================================================================= -->
+  <!-- INITIAL DEVOTIONAL WELCOMING ANIMATION OVERLAY (Fresh Open Only)  -->
+  <!-- ================================================================= -->
+  <div id="welcomeScreenOverlay" class="fixed inset-0 z-[100] hidden flex-col items-center justify-center overflow-hidden select-none no-print transition-opacity duration-700" style="background: radial-gradient(circle at 50% 38%, #7c2d12 0%, #451a03 48%, #270e04 100%);">
+    <!-- Subtle Sacred Darshan Backdrop Aura inside Welcome Screen -->
+    <div class="absolute inset-0 opacity-20 pointer-events-none">
+      <img src="assets/bg-painting.jpg" alt="" class="w-full h-full object-cover object-center blur-xs scale-105" />
+    </div>
+    <div class="absolute inset-0 bg-gradient-to-b from-amber-950/60 via-orange-950/40 to-amber-950/80 pointer-events-none"></div>
+
+    <!-- Floating Golden Lotus Sparkles -->
+    <div class="welcome-petal text-amber-300/60 text-xl" style="left: 12%; animation-duration: 7s; animation-delay: 0s;">🪷</div>
+    <div class="welcome-petal text-amber-200/50 text-sm" style="left: 26%; animation-duration: 6.5s; animation-delay: 1.2s;">✨</div>
+    <div class="welcome-petal text-orange-300/60 text-lg" style="left: 44%; animation-duration: 8s; animation-delay: 0.5s;">🌸</div>
+    <div class="welcome-petal text-amber-200/60 text-base" style="left: 68%; animation-duration: 7.2s; animation-delay: 1.8s;">✨</div>
+    <div class="welcome-petal text-amber-300/60 text-xl" style="left: 84%; animation-duration: 6.8s; animation-delay: 0.7s;">🪷</div>
+
+    <!-- Center Emblem & Animated Calligraphic Text Container -->
+    <div class="relative z-10 max-w-4xl w-full px-6 text-center flex flex-col items-center justify-center min-h-[360px]">
+      <!-- Glowing Kitchen Emblem Logo -->
+      <div class="mb-8 relative">
+        <div class="absolute -inset-3 rounded-full bg-gradient-to-r from-amber-400 via-orange-400 to-yellow-300 opacity-40 blur-xl animate-pulse"></div>
+        <img src="assets/logo.png" alt="ISKCON Dhanbad Kitchen Emblem" class="relative w-24 h-24 sm:w-28 sm:h-28 rounded-full object-contain bg-white/95 p-1.5 border-2 border-amber-300 shadow-2xl" />
+      </div>
+
+      <!-- Stage 1 Text: Bengali/Sanskrit Mahaprasadam Verse -->
+      <div id="welcomeStage1Text" class="transition-all duration-1000 ease-out opacity-0 translate-y-6 scale-95">
+        <div class="welcome-calligraphy-verse text-3xl sm:text-5xl md:text-6xl bg-gradient-to-r from-amber-100 via-yellow-200 to-amber-100 bg-clip-text text-transparent pb-2">
+          rādhikāra pakka anna vividha byañjana
+        </div>
+        <div class="welcome-calligraphy-verse text-3xl sm:text-5xl md:text-6xl bg-gradient-to-r from-amber-200 via-orange-100 to-yellow-200 bg-clip-text text-transparent mt-2 sm:mt-3 pb-2">
+          parama ānande kṛṣṇa korena bhojana
+        </div>
+        <div class="mt-4 flex items-center justify-center gap-3 text-amber-300/80 text-xs sm:text-sm tracking-[0.25em] uppercase font-semibold">
+          <span>───</span> <span>🪷</span> <span>───</span>
+        </div>
+      </div>
+
+      <!-- Stage 2 Text: Śrīmatī Rādhārāṇī kī Rasoī mein / āpkā svāgat hai -->
+      <div id="welcomeStage2Text" class="hidden transition-all duration-1000 ease-out opacity-0 translate-y-6 scale-95">
+        <div class="welcome-calligraphy-swagat text-3xl sm:text-5xl md:text-6xl bg-gradient-to-r from-amber-100 via-yellow-200 to-orange-100 bg-clip-text text-transparent pb-2 px-2">
+          Śrīmatī Rādhārāṇī kī Rasoī mein
+        </div>
+        <div class="welcome-calligraphy-swagat text-3xl sm:text-5xl md:text-6xl bg-gradient-to-r from-amber-200 via-orange-100 to-yellow-200 bg-clip-text text-transparent mt-2 sm:mt-3 pb-2 px-2">
+          āpkā svāgat hai
+        </div>
+        <div class="mt-4 flex items-center justify-center gap-3 text-amber-300/85 text-xs sm:text-sm tracking-[0.22em] uppercase font-semibold">
+          <span>✨</span> <span>ISKCON Dhanbad</span> <span>✨</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Control: Skip Button -->
+    <div class="absolute bottom-7 inset-x-0 z-20 flex items-center justify-center gap-3 px-4">
+      <button type="button" onclick="dismissWelcomeScreenNow()" class="px-4 py-1.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-amber-100 text-xs font-bold backdrop-blur-xs transition cursor-pointer">
+        Enter Rasoi →
+      </button>
+    </div>
+  </div>
+
+  <!-- ================================================================= -->
+  <!-- USER ACCESS MANAGEMENT (UAM) SIGN-IN OVERLAY                      -->
+  <!-- ================================================================= -->
+  <div id="uamLoginOverlay" class="fixed inset-0 z-[150] hidden items-center justify-center p-4 no-print" style="background: radial-gradient(circle at center, rgba(67, 20, 7, 0.90) 0%, rgba(15, 23, 42, 0.96) 100%); backdrop-filter: blur(12px);">
+    <div class="bg-white/95 backdrop-blur-md rounded-3xl border border-orange-200/90 shadow-2xl max-w-md w-full overflow-hidden animate-modal-in">
+      <div class="px-6 py-6 bg-gradient-to-r from-orange-700 via-orange-600 to-amber-600 text-white text-center relative">
+        <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-white/15 border border-white/30 shadow-inner text-2xl mb-2.5">
+          🔐
+        </div>
+        <h2 class="text-xl font-extrabold tracking-tight">Śrīmatī Rādhārāṇī kī Rasoī</h2>
+        <p class="text-xs text-orange-100 font-medium mt-1">User Access Management • Sign in to continue</p>
+      </div>
+
+      <form onsubmit="handleUamLoginSubmit(event)" class="p-6 space-y-4">
+        <div id="uamLoginErrorBox" class="hidden p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-bold text-center">
+          Invalid username or password. Please try again.
+        </div>
+
+        <div>
+          <label for="uamLoginUsername" class="block text-xs font-extrabold uppercase tracking-wider text-slate-600 mb-1.5">Username</label>
+          <input id="uamLoginUsername" type="text" autocomplete="username" required placeholder="Enter your username" class="w-full px-4 py-2.5 text-sm font-bold bg-white border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-orange-500 transition" />
+        </div>
+
+        <div>
+          <label for="uamLoginPassword" class="block text-xs font-extrabold uppercase tracking-wider text-slate-600 mb-1.5">Password</label>
+          <div class="relative">
+            <input id="uamLoginPassword" type="password" autocomplete="current-password" required placeholder="Enter your password" class="w-full pl-4 pr-11 py-2.5 text-sm font-bold bg-white border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-orange-500 transition" />
+            <button type="button" onclick="toggleUamLoginPasswordVisibility()" class="absolute right-2.5 top-1/2 -translate-y-1/2 px-2 py-1 text-xs font-bold text-slate-400 hover:text-slate-700 transition cursor-pointer" title="Show / Hide Password">
+              <span id="uamLoginPassEyeIcon">👁️</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="pt-2">
+          <button id="uamLoginSubmitBtn" type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-700 hover:to-amber-700 text-white font-extrabold text-sm shadow-md hover-lift transition cursor-pointer flex items-center justify-center gap-2">
+            <span>Sign In to Rasoī</span>
+            <span>→</span>
+          </button>
+        </div>
+
+        <div class="pt-2 border-t border-slate-100 flex items-center justify-center gap-2 text-[11px] text-slate-400 font-medium">
+          <span>👑 Super Admin (1)</span>
+          <span>•</span>
+          <span>🛡️ Admin (Max 3)</span>
+          <span>•</span>
+          <span>📋 Manager (Max 5)</span>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="sacredBgWrapper" class="fixed inset-0 pointer-events-none z-0 overflow-hidden no-print" style="opacity: 0.35;">
+    <!-- Soft warm devotional tint veil -->
+    <div class="absolute inset-0 bg-gradient-to-br from-amber-50/40 via-transparent to-orange-50/40 z-10"></div>
+
+    <!-- Background Layer 1: Painting of Srimati Radharani (Landscape 1024x640) -->
+    <!-- Used on Tabs: Ingredients, Calendar, Settings -->
+    <div id="bgSlide-1" class="absolute inset-0 transition-opacity duration-700 ease-in-out opacity-100">
+      <img src="assets/bg-painting.jpg" alt="" class="w-full h-full object-cover object-center" />
+    </div>
+
+    <!-- Background Layer 2: Mayapur Deity Darshan of Srimati Radharani (Portrait 852x1280) -->
+    <!-- Used on Tabs: Recipes, Daily Kitchen. Uses blurred aura + object-contain so portrait photo is NEVER stretched or cropped! -->
+    <div id="bgSlide-2" class="absolute inset-0 transition-opacity duration-700 ease-in-out opacity-0">
+      <img src="assets/bg-darshan.jpg" alt="" class="absolute inset-0 w-full h-full object-cover object-center blur-2xl scale-110 opacity-50" />
+      <img src="assets/bg-darshan.jpg" alt="" class="relative w-full h-full object-contain object-center" />
+    </div>
+  </div>
+
+  <!-- TOP HEADER -->
+  <header class="bg-white/85 backdrop-blur-md border-b border-orange-100/80 sticky top-0 z-30 no-print shadow-xs transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <img src="assets/logo.png" alt="Srimati Radharani ki Rasoi Logo" class="w-12 h-12 rounded-2xl object-contain bg-white border border-orange-200/80 shadow-xs p-0.5 shrink-0" />
+        <div>
+          <h1 class="text-lg sm:text-xl font-extrabold tracking-tight bg-gradient-to-r from-slate-900 via-orange-950 to-orange-800 bg-clip-text text-transparent">
+            Śrīmatī Rādhārāṇī kī Rasoī
+          </h1>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-2.5">
+        <!-- Active Logged-In User & Role Pill -->
+        <div id="uamHeaderUserBadge" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-extrabold bg-amber-50 text-amber-900 border border-amber-200/90 shadow-2xs">
+          <span id="uamHeaderRoleIcon">👑</span>
+          <span id="uamHeaderRoleLabel">Super Admin</span>
+          <span id="uamHeaderUsernameText" class="text-[11px] font-semibold text-slate-500">(superadmin)</span>
+        </div>
+
+        <!-- Single Compact Cloud Sync Indicator Icon (Full settings managed in Settings tab) -->
+        <button id="cloudSyncStatusBtn" onclick="switchTab('settings')" class="relative w-9 h-9 rounded-full bg-emerald-50/90 hover:bg-emerald-100 text-emerald-700 border border-emerald-200/80 flex items-center justify-center transition cursor-pointer shadow-2xs" title="Cloud Sync Active — Click to manage in Settings">
+          <span id="cloudSyncIconGlyph" class="text-sm leading-none">☁️</span>
+          <span id="cloudSyncStatusDot" class="w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-white absolute -top-0.5 -right-0.5"></span>
+          <span id="cloudSyncStatusText" class="sr-only">Cloud Sync Active</span>
+        </button>
+
+        <!-- Logout Button -->
+        <button id="uamHeaderLogoutBtn" type="button" onclick="logoutUamSession()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-red-50 text-slate-700 hover:text-red-700 border border-slate-200/90 hover:border-red-200 text-xs font-bold transition cursor-pointer flex items-center gap-1 shadow-2xs" title="Sign out / Switch User Role">
+          <span>🚪</span>
+          <span class="hidden xs:inline sm:inline">Logout</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- NAVIGATION TABS (Reordered: Daily Kitchen, Menu Calendar, Recipes, Ingredients, History, Accounts, Settings) -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 border-t border-slate-100/80 bg-white/50">
+      <nav class="flex items-center gap-1.5 overflow-x-auto py-2" aria-label="Main Navigation">
+        <button id="tabBtn-daily" onclick="switchTab('daily')" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all duration-200 flex items-center gap-1.5">
+          <span>📋</span> <span>Daily Kitchen</span>
+        </button>
+        <button id="tabBtn-calendar" onclick="switchTab('calendar')" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all duration-200 flex items-center gap-1.5">
+          <span>📅</span> <span>Menu Calendar</span>
+        </button>
+        <button id="tabBtn-recipes" onclick="switchTab('recipes')" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all duration-200 flex items-center gap-1.5">
+          <span>🍲</span> <span>Recipes</span>
+        </button>
+        <button id="tabBtn-ingredients" onclick="switchTab('ingredients')" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all duration-200 flex items-center gap-1.5">
+          <span>🥕</span> <span>Ingredients</span>
+        </button>
+        <button id="tabBtn-history" onclick="switchTab('history')" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all duration-200 flex items-center gap-1.5">
+          <span>📜</span> <span>History</span>
+        </button>
+        <button id="tabBtn-accounts" onclick="switchTab('accounts')" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all duration-200 flex items-center gap-1.5">
+          <span>💰</span> <span>Accounts</span>
+        </button>
+        <button id="tabBtn-settings" onclick="switchTab('settings')" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all duration-200 flex items-center gap-1.5">
+          <span>⚙️</span> <span>Settings</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN WORKSPACE CONTENT (Generous pb-28 so bottom never touches laptop taskbar!) -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 pt-6 pb-28 relative z-10">
+
+    <!-- ================================================================= -->
+    <!-- TAB 1: INGREDIENTS LIST                                           -->
+    <!-- ================================================================= -->
+    <section id="tab-ingredients" class="tab-panel space-y-5 animate-tab-in">
+      <div class="flex flex-wrap items-center justify-between gap-4 glass-card p-5 rounded-2xl border border-slate-200/80 shadow-xs">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900">Ingredients Master List & Purchase Rates</h2>
+          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+            Maintain raw ingredient purchase rates across 6 supported units (<span class="font-semibold text-slate-700">Kg, g, mg, ml, L, piece</span>). Recipes automatically convert units when calculating cost.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <div class="relative">
+            <input id="ingSearchInput" type="text" oninput="renderIngredientsTab()" placeholder="Search ingredient..." class="pl-8 pr-3 py-2 text-sm bg-white/90 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-500 w-48 sm:w-60 transition" />
+            <span class="absolute left-2.5 top-2.5 text-slate-400 text-xs">🔍</span>
+          </div>
+          <select id="ingUnitFilter" onchange="renderIngredientsTab()" class="px-3 py-2 text-sm border border-slate-200 rounded-xl bg-white/90 focus:outline-none focus:ring-2 focus:ring-orange-500 transition">
+            <option value="ALL">All Units (6)</option>
+            <option value="Kg">Kg (Kilogram)</option>
+            <option value="g">g (Gram)</option>
+            <option value="mg">mg (Milligram)</option>
+            <option value="L">L (Liter)</option>
+            <option value="ml">ml (Milliliter)</option>
+            <option value="piece">piece (Piece)</option>
+          </select>
+          <button onclick="openIngredientModal()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-700 hover:to-amber-700 text-white font-semibold text-sm shadow-sm hover-lift flex items-center gap-1.5">
+            <span>+</span> <span>Add Ingredient</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Inline Add Bar -->
+      <div class="bg-orange-50/75 backdrop-blur-xs border border-orange-200/70 rounded-2xl p-4 flex flex-wrap items-end gap-3 shadow-2xs">
+        <div class="flex-1 min-w-[180px]">
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Quick Add Item Name</label>
+          <input id="quickIngName" type="text" placeholder="e.g., Sendha Namak (Rock Salt)" class="w-full px-3.5 py-2 text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-500 transition" />
+        </div>
+        <div class="w-32">
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Purchase Unit</label>
+          <select id="quickIngUnit" class="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-500 transition">
+            <option value="Kg">Kg</option>
+            <option value="g">g</option>
+            <option value="mg">mg</option>
+            <option value="L">L</option>
+            <option value="ml">ml</option>
+            <option value="piece">piece</option>
+          </select>
+        </div>
+        <div class="w-36">
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Price / Unit (₹)</label>
+          <input id="quickIngPrice" type="number" step="0.01" min="0" placeholder="e.g., 20" class="w-full px-3.5 py-2 text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-500 transition" />
+        </div>
+        <button onclick="quickAddIngredient()" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold hover-lift">
+          + Quick Save
+        </button>
+      </div>
+
+      <!-- Ingredients Table (Curved, Soft Light Borders) -->
+      <div class="modern-table-wrap glass-card">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-gradient-to-r from-slate-50/90 via-orange-50/30 to-amber-50/30 border-b border-slate-200/80 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                <th class="py-3.5 px-5 w-16">#</th>
+                <th class="py-3.5 px-5">ITEM NAME</th>
+                <th class="py-3.5 px-5 text-center">UNIT</th>
+                <th class="py-3.5 px-5 text-right">PRICE / UNIT (₹)</th>
+                <th class="py-3.5 px-5 text-right w-40">ACTIONS</th>
+              </tr>
+            </thead>
+            <tbody id="ingredientsTableBody" class="divide-y divide-slate-100 text-sm">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- TAB 2: RECIPES                                                    -->
+    <!-- ================================================================= -->
+    <section id="tab-recipes" class="tab-panel hidden space-y-5 animate-tab-in">
+      <div class="flex flex-wrap items-center justify-between gap-4 glass-card p-5 rounded-2xl border border-slate-200/80 shadow-xs">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900">Standard Recipes & Proportional Yield Calculator</h2>
+          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+            Set standard yield in <span class="font-semibold text-slate-700">Liters (L)</span> or <span class="font-semibold text-slate-700">Pieces (pcs)</span>, define <span class="font-semibold text-slate-700">Standard Serving Qty per person</span>, group ingredients by cooking step, and test live proportional scaling.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button onclick="openAiRecipeImportModal()" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white font-semibold text-sm shadow-sm hover-lift flex items-center gap-1.5">
+            <span>✨</span> <span>Import Recipe (Screenshot / PDF)</span>
+          </button>
+          <button onclick="openRecipeModal(null)" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-700 hover:to-amber-700 text-white font-semibold text-sm shadow-sm hover-lift flex items-center gap-1.5">
+            <span>+</span> <span>Add New Recipe</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Recipe Selector Pills + Active Recipe View -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Left Sidebar: Recipe List -->
+        <div class="lg:col-span-3 space-y-3">
+          <div class="glass-card p-3.5 rounded-2xl border border-slate-200/80 shadow-xs">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2.5 px-1">All Kitchen Recipes</div>
+            <div id="recipeSelectorList" class="space-y-1.5 max-h-[560px] overflow-y-auto pr-1">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+
+        </div>
+
+        <!-- Right Main Area: Active Recipe Sheet (Beautified Soft Curved Table) -->
+        <div class="lg:col-span-9">
+          <div id="activeRecipeContainer" class="glass-card rounded-2xl border border-slate-200/80 shadow-xs p-4 sm:p-6">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- TAB 3: MONTHLY MENU CALENDAR (Smooth Page Scroll + Bottom Gap)    -->
+    <!-- ================================================================= -->
+    <section id="tab-calendar" class="tab-panel hidden space-y-6 pb-16 animate-tab-in">
+      <!-- Top Bar (Streamlined & Beautified) -->
+      <div class="glass-card rounded-2xl border border-slate-200/80 shadow-xs px-5 py-3.5 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-2.5">
+          <button onclick="changeCalendarMonth(-1)" class="px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-orange-50 hover:border-orange-200 text-xs sm:text-sm font-bold text-slate-700 hover-lift transition cursor-pointer">
+            ← Prev
+          </button>
+          <button onclick="changeCalendarMonth(1)" class="px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-orange-50 hover:border-orange-200 text-xs sm:text-sm font-bold text-slate-700 hover-lift transition cursor-pointer">
+            Next →
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2.5">
+          <span class="w-9 h-9 rounded-xl bg-orange-100/90 text-orange-700 border border-orange-200/80 flex items-center justify-center text-base shadow-2xs">📅</span>
+          <h2 id="calendarMonthLabel" class="text-lg sm:text-2xl font-extrabold tracking-tight text-slate-900">October 2026</h2>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button onclick="copyMonthMenuToNext()" class="px-4 py-2 rounded-xl border border-orange-200 bg-orange-50/80 hover:bg-orange-100 text-xs sm:text-sm font-bold text-orange-900 hover-lift transition cursor-pointer flex items-center gap-1.5">
+            <span>📋</span> <span>Copy Month Menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Calendar + Selected Day Editor Layout (No nested scrollbar trap!) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Calendar Grid (8 cols on lg) -->
+        <div class="lg:col-span-8 glass-card rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
+          <div class="grid grid-cols-7 bg-gradient-to-r from-slate-50 via-orange-50/40 to-amber-50/40 border-b border-slate-200/80 text-center text-[11px] font-bold uppercase tracking-wider text-slate-500">
+            <div class="py-3.5">SUN</div>
+            <div class="py-3.5">MON</div>
+            <div class="py-3.5">TUE</div>
+            <div class="py-3.5">WED</div>
+            <div class="py-3.5">THU</div>
+            <div class="py-3.5">FRI</div>
+            <div class="py-3.5">SAT</div>
+          </div>
+          <div id="calendarGridCells" class="grid grid-cols-7 divide-x divide-y divide-slate-100">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Day Menu Editor Panel (Natural height, no inner scroll clipping!) -->
+        <div class="lg:col-span-4 glass-card rounded-2xl border border-orange-200/80 shadow-sm p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3.5">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-orange-600">Selected Date Menu</span>
+              <h3 id="calEditorDateTitle" class="text-base font-extrabold text-slate-900 mt-0.5">Sunday, Oct 4, 2026</h3>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" id="calHeaderUpdateBtn" onclick="updateSelectedCalendarDayMenu()" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white text-xs font-extrabold hover-lift shadow-xs transition cursor-pointer flex items-center gap-1" title="Save & update this day's menu in the Calendar block and Supabase">
+                <span>✓</span> <span>Update</span>
+              </button>
+              <button type="button" onclick="openCopyDayMenuModal()" class="px-3 py-2 rounded-xl border border-orange-200 bg-orange-50/90 hover:bg-orange-100 text-orange-900 text-xs font-bold hover-lift transition cursor-pointer flex items-center gap-1" title="Copy this day's menu to another date of any month">
+                <span>📋</span> <span>Copy Day Menu</span>
+              </button>
+              <button type="button" onclick="openSelectedCalendarDateInDaily()" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-700 hover:to-amber-700 text-white text-xs font-bold hover-lift shadow-xs cursor-pointer">
+                Plan in Daily Kitchen →
+              </button>
+            </div>
+          </div>
+
+          <div id="calDayEditorBody" class="space-y-4">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- TAB 4: DAILY KITCHEN PLANNING & A4 RECIPE GENERATOR               -->
+    <!-- ================================================================= -->
+    <section id="tab-daily" class="tab-panel hidden space-y-6 pb-16 animate-tab-in">
+      <!-- Top Control Bar (Hidden when printing) -->
+      <div class="glass-card rounded-2xl border border-slate-200/80 shadow-xs p-5 no-print space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2">
+              <h2 class="text-lg font-extrabold text-slate-900">Daily Kitchen Production & Recipe Scaling</h2>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <!-- Beautified Custom Date Picker Trigger Button -->
+            <div class="relative">
+              <button type="button" onclick="openCustomDatePicker(event)" class="inline-flex items-center gap-2.5 bg-white hover:bg-orange-50/60 px-3.5 py-2 rounded-xl border border-slate-200/90 shadow-2xs transition cursor-pointer group">
+                <span class="w-7 h-7 rounded-lg bg-orange-100 text-orange-700 flex items-center justify-center text-sm group-hover:scale-105 transition">📅</span>
+                <div class="text-left">
+                  <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 leading-none">Planning Date</div>
+                  <div id="dailyDatePrettyLabel" class="text-xs sm:text-sm font-extrabold text-slate-900 mt-0.5">Sun, 04 Oct 2026</div>
+                </div>
+                <span class="text-slate-400 text-xs ml-1">▾</span>
+              </button>
+              <input id="dailyDatePicker" type="hidden" value="2026-10-04" />
+            </div>
+
+            <button id="updateHistoryBtn" onclick="updateDailyHistory()" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white text-xs sm:text-sm font-bold shadow-sm hover-lift inline-flex items-center gap-1.5 cursor-pointer" title="Record this day's cooking tables & frozen costs into the History and Claims tabs">
+              <span>💾</span>
+              <span>Update History</span>
+              <!-- Fixed-width reserved slot for spinner -> tick -> fade so adjacent buttons never shift! -->
+              <span id="updateHistoryStatusSlot" class="inline-flex items-center justify-center w-5 h-5 shrink-0 opacity-0 transition-opacity duration-300"></span>
+            </button>
+            <button onclick="triggerA4Print()" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold shadow-sm hover-lift flex items-center gap-1.5 cursor-pointer" title="Print Department Allocation Tables + Scaled Recipes in A4 Landscape">
+              <span>🖨️</span> <span>Print Tables & Recipes (A4)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Meal Filter / Extra Meal Toggles -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-100">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-bold text-slate-500 mr-1">View Meal:</span>
+            <button id="dailyMealFilter-ALL" onclick="setDailyMealFilter('ALL')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-white transition">All Meals</button>
+            <button id="dailyMealFilter-breakfast" onclick="setDailyMealFilter('breakfast')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-50 text-amber-900 border border-amber-200 transition">Breakfast (BF)</button>
+            <button id="dailyMealFilter-lunch" onclick="setDailyMealFilter('lunch')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-50 text-emerald-900 border border-emerald-200 transition">Lunch</button>
+            <button id="dailyMealFilter-dinner" onclick="setDailyMealFilter('dinner')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-purple-50 text-purple-900 border border-purple-200 transition">Dinner</button>
+            <button id="dailyMealFilter-order" onclick="setDailyMealFilter('order')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-blue-50 text-blue-900 border border-blue-200 transition">Order</button>
+            <button id="dailyMealFilter-journey" onclick="setDailyMealFilter('journey')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-50 text-rose-900 border border-rose-200 transition">Journey Prasad</button>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="enableExtraMealInDaily('order')" class="px-3 py-1.5 rounded-xl border border-blue-200 bg-blue-50/80 hover:bg-blue-100 text-blue-800 text-xs font-semibold transition">
+              + Add "Order" Meal
+            </button>
+            <button onclick="enableExtraMealInDaily('journey')" class="px-3 py-1.5 rounded-xl border border-rose-200 bg-rose-50/80 hover:bg-rose-100 text-rose-800 text-xs font-semibold transition">
+              + Add "Journey Prasad" Meal
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Vaishnava Event & Fasting Info Banner for Selected Date -->
+      <div id="dailyVaishnavaBanner" class="hidden"></div>
+
+      <!-- Print-Only Header Banner for A4 Printout -->
+      <div class="hidden print-only border-b-2 border-slate-800 pb-3 mb-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h1 class="text-xl font-extrabold text-slate-900">🪷 Srimati Radharani ki Rasoi — ISKCON Kitchen Production & Prasadam Segregation Sheet</h1>
+            <p id="printA4DateSubtitle" class="text-sm font-bold text-slate-700 mt-0.5"></p>
+          </div>
+          <div class="text-right text-xs text-slate-600">
+            <div>Department Allocation Tables + Scaled Recipes</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Daily Meal Planning Tables Container (Included in A4 Print for Prasadam Segregation!) -->
+      <div id="dailyPlanningTablesContainer" class="space-y-6">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Generated Daily Recipes (Collapsible Accordions, Closed by Default!) -->
+      <div id="dailyGeneratedRecipesWrapper" class="space-y-6">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- TAB 5: HISTORY (Read-Only Cooking Archive & Prasadam Distribution)-->
+    <!-- ================================================================= -->
+    <section id="tab-history" class="tab-panel hidden space-y-6 pb-16 animate-tab-in">
+      <!-- Top Control & Filter Bar -->
+      <div class="glass-card rounded-2xl border border-slate-200/80 shadow-xs p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2">
+              <h2 class="text-lg font-extrabold text-slate-900">Cooking & Prasadam Distribution History</h2>
+            </div>
+
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <!-- Beautified Custom Date Picker Trigger Button for History Tab -->
+            <div class="relative">
+              <button type="button" onclick="openCustomDatePicker(event, 'history')" class="inline-flex items-center gap-2.5 bg-white hover:bg-orange-50/60 px-3.5 py-2 rounded-xl border border-slate-200/90 shadow-2xs transition cursor-pointer group">
+                <span class="w-7 h-7 rounded-lg bg-orange-100 text-orange-700 flex items-center justify-center text-sm group-hover:scale-105 transition">📅</span>
+                <div class="text-left">
+                  <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 leading-none">History Date</div>
+                  <div id="historyDatePrettyLabel" class="text-xs sm:text-sm font-extrabold text-slate-900 mt-0.5">Sun, 04 Oct 2026</div>
+                </div>
+                <span class="text-slate-400 text-xs ml-1">▾</span>
+              </button>
+              <input id="historyDatePicker" type="hidden" value="" />
+            </div>
+
+            <div class="inline-flex items-center gap-2 bg-white px-3.5 py-2.5 rounded-xl border border-slate-200/90 shadow-2xs">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Filter Meal:</span>
+              <select id="historyMealFilter" onchange="renderHistoryTab()" class="text-xs sm:text-sm font-bold bg-transparent text-slate-700 focus:outline-none cursor-pointer">
+                <option value="ALL">All Meals</option>
+                <option value="breakfast">Breakfast (BF)</option>
+                <option value="lunch">Lunch</option>
+                <option value="dinner">Dinner</option>
+                <option value="order">Order Meal</option>
+                <option value="journey">Journey Prasad</option>
+              </select>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button onclick="triggerGoogleSheetBackupOrModal()" class="px-3.5 py-2.5 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-900 border border-teal-200 text-xs font-bold transition cursor-pointer flex items-center gap-1.5" title="Backup History & Accounts to Google Sheet Archive">
+                <span>📊</span> <span>Backup to Google Sheet</span>
+              </button>
+              <button id="historyEditInDailyBtn" onclick="openHistoryDateInDailyKitchen()" class="px-3.5 py-2.5 rounded-xl bg-orange-50 hover:bg-orange-100 text-orange-800 border border-orange-200 text-xs font-bold transition cursor-pointer" title="Open this date in Daily Kitchen to make edits and re-update History">
+                ✏️ Edit in Daily Kitchen →
+              </button>
+            </div>
+          </div>
+        </div>
+
+
+      </div>
+
+      <!-- Selected History Date KPI Summary Strip -->
+      <div id="historyKpiStrip" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Read-Only Archived Department Allocation Tables & Recipes -->
+      <div id="historyContentContainer" class="space-y-6">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- TAB 6: ACCOUNTS (Sub-Tabs: Expenses, Revenue, Claims)             -->
+    <!-- ================================================================= -->
+    <section id="tab-accounts" class="tab-panel hidden space-y-6 pb-16 animate-tab-in">
+      <!-- Top Header & Sub-Tab Switcher -->
+      <div class="glass-card rounded-2xl border border-slate-200/80 shadow-xs p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2">
+              <h2 class="text-lg font-extrabold text-slate-900">Accounts — Expenses, Department Claims & Revenue</h2>
+            </div>
+          </div>
+
+          <!-- 3 Sub-Tabs Switcher + Google Sheet Archive Button (Rightmost) -->
+          <div class="flex flex-wrap items-center gap-2.5">
+            <div class="inline-flex p-1 rounded-2xl bg-slate-100/90 border border-slate-200/80 gap-1">
+              <button id="accSubBtn-expenses" onclick="switchAccountsSubTab('expenses')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center gap-1.5">
+                <span>🧾</span> <span>a) Expenses</span>
+              </button>
+              <button id="accSubBtn-revenue" onclick="switchAccountsSubTab('revenue')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center gap-1.5">
+                <span>📈</span> <span>b) Revenue</span>
+              </button>
+              <button id="accSubBtn-claims" onclick="switchAccountsSubTab('claims')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center gap-1.5">
+                <span>🏛️</span> <span>c) Claims</span>
+                <span id="navBadge-pendingClaims" class="px-1.5 py-0.2 rounded-full text-[10px] bg-amber-200 text-amber-900 font-extrabold">0</span>
+              </button>
+            </div>
+            <button onclick="triggerGoogleSheetBackupOrModal()" class="px-3.5 py-2 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-900 border border-teal-200 text-xs font-bold transition cursor-pointer flex items-center gap-1.5" title="Backup History & Accounts to Google Sheet Archive">
+              <span>📊</span> <span>G-Sheet Archive Backup</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Global Accounts KPI Overview Strip -->
+        <div id="accountsKpiOverview" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-2 border-t border-slate-100">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- =============================================================== -->
+      <!-- SUB-TAB A: EXPENSES (Manual Maintenance + Date/Type/Price Filter)-->
+      <!-- =============================================================== -->
+      <div id="accSubPanel-expenses" class="space-y-5 animate-tab-in">
+        <!-- Quick Add Expense Card -->
+        <div class="bg-orange-50/80 backdrop-blur-xs border border-orange-200/80 rounded-2xl p-4 sm:p-5 space-y-3 shadow-2xs">
+          <div class="flex items-center justify-between">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-orange-900 flex items-center gap-1.5">
+              <span>➕</span> <span>Record New Kitchen Expense (Manual Entry)</span>
+            </div>
+            <span class="text-[11px] text-slate-500">All fields can also be edited later</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Date *</label>
+              <input id="expAddDate" type="date" value="2026-10-15" class="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-500 font-semibold" />
+            </div>
+            <div class="sm:col-span-3">
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Expense Type *</label>
+              <select id="expAddType" class="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-500 font-semibold">
+                <option value="Bulk - Grocery">Bulk - Grocery</option>
+                <option value="Bulk - Vegetable">Bulk - Vegetable</option>
+                <option value="Petty - Grocery">Petty - Grocery</option>
+                <option value="Petty - Vegetable">Petty - Vegetable</option>
+                <option value="Fruits">Fruits</option>
+                <option value="Maintenance">Maintenance</option>
+                <option value="Salaries">Salaries</option>
+                <option value="Gas Cylinders">Gas Cylinders</option>
+                <option value="Others">Others</option>
+              </select>
+            </div>
+            <div class="sm:col-span-4">
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Particulars / Description *</label>
+              <input id="expAddParticulars" type="text" placeholder="e.g., Monthly grocery Purchasing - Oct, Tomatoes, Cylinder..." class="w-full px-3.5 py-2 text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-500" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Debit Amount (₹) *</label>
+              <input id="expAddDebit" type="number" step="0.01" min="0" placeholder="e.g., 4400" class="w-full px-3.5 py-2 text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-500 font-bold" />
+            </div>
+            <div class="sm:col-span-1">
+              <button onclick="addExpenseEntry()" class="w-full px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold shadow-xs hover-lift cursor-pointer">
+                + Add
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Expenses Filter Bar (Date, Type, Price Range) -->
+        <div class="glass-card rounded-2xl border border-slate-200/80 p-4 flex flex-wrap items-end justify-between gap-3">
+          <div class="flex flex-wrap items-end gap-3">
+            <div>
+              <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">From Date</label>
+              <input id="expFilterDateFrom" type="date" onchange="renderExpensesSubTab()" class="px-3 py-1.5 text-xs font-semibold bg-white border border-slate-200 rounded-xl" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">To Date</label>
+              <input id="expFilterDateTo" type="date" onchange="renderExpensesSubTab()" class="px-3 py-1.5 text-xs font-semibold bg-white border border-slate-200 rounded-xl" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Expense Type</label>
+              <select id="expFilterType" onchange="renderExpensesSubTab()" class="px-3 py-1.5 text-xs font-semibold bg-white border border-slate-200 rounded-xl">
+                <option value="ALL">All Types (9)</option>
+                <option value="Bulk - Grocery">Bulk - Grocery</option>
+                <option value="Bulk - Vegetable">Bulk - Vegetable</option>
+                <option value="Petty - Grocery">Petty - Grocery</option>
+                <option value="Petty - Vegetable">Petty - Vegetable</option>
+                <option value="Fruits">Fruits</option>
+                <option value="Maintenance">Maintenance</option>
+                <option value="Salaries">Salaries</option>
+                <option value="Gas Cylinders">Gas Cylinders</option>
+                <option value="Others">Others</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Min Price (₹)</label>
+              <input id="expFilterMinPrice" type="number" min="0" step="10" oninput="renderExpensesSubTab()" placeholder="0" class="w-24 px-3 py-1.5 text-xs font-semibold bg-white border border-slate-200 rounded-xl" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Max Price (₹)</label>
+              <input id="expFilterMaxPrice" type="number" min="0" step="100" oninput="renderExpensesSubTab()" placeholder="Any" class="w-24 px-3 py-1.5 text-xs font-semibold bg-white border border-slate-200 rounded-xl" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Search Particulars</label>
+              <input id="expFilterSearch" type="text" oninput="renderExpensesSubTab()" placeholder="Search..." class="w-36 px-3 py-1.5 text-xs font-semibold bg-white border border-slate-200 rounded-xl" />
+            </div>
+          </div>
+          <button onclick="resetExpenseFilters()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold transition cursor-pointer">
+            Reset Filters
+          </button>
+        </div>
+
+        <!-- Expenses Table -->
+        <div class="modern-table-wrap glass-card">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-gradient-to-r from-slate-50/90 via-orange-50/35 to-amber-50/35 border-b border-slate-200/80 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                  <th class="py-3.5 px-5 w-36">DATE</th>
+                  <th class="py-3.5 px-5 w-48">TYPE</th>
+                  <th class="py-3.5 px-5">PARTICULARS</th>
+                  <th class="py-3.5 px-5 text-right w-44">DEBIT (₹)</th>
+                  <th class="py-3.5 px-5 text-right w-32">ACTIONS</th>
+                </tr>
+              </thead>
+              <tbody id="expensesTableBody" class="divide-y divide-slate-100 text-sm">
+                <!-- Populated by JS -->
+              </tbody>
+              <tfoot id="expensesTableFoot" class="bg-amber-50/60 border-t border-slate-200/80 font-extrabold text-sm">
+                <!-- Populated by JS -->
+              </tfoot>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- =============================================================== -->
+      <!-- SUB-TAB B: REVENUE (Auto from Paid/Partial Claims + Manual)     -->
+      <!-- =============================================================== -->
+      <div id="accSubPanel-revenue" class="hidden space-y-5 animate-tab-in">
+        <!-- Manual Revenue Entry Bar -->
+        <div class="bg-emerald-50/80 backdrop-blur-xs border border-emerald-200/80 rounded-2xl p-4 sm:p-5 space-y-3 shadow-2xs">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-900 flex items-center gap-1.5">
+              <span>➕</span> <span>Add Manual Revenue Entry</span>
+            </div>
+
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Date *</label>
+              <input id="revAddDate" type="date" value="2026-10-05" class="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 font-semibold" />
+            </div>
+            <div class="sm:col-span-3">
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Department (All Depts) *</label>
+              <select id="revAddDept" class="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 font-semibold">
+                <!-- Populated dynamically with ALL departments -->
+              </select>
+            </div>
+            <div class="sm:col-span-4">
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Menu / Particulars *</label>
+              <input id="revAddMenu" type="text" placeholder="e.g., Special Festival Feast Prasadam, Rajbhog Sponsorship..." class="w-full px-3.5 py-2 text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Amount (₹) *</label>
+              <input id="revAddAmount" type="number" step="0.01" min="0" placeholder="e.g., 5000" class="w-full px-3.5 py-2 text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 font-bold" />
+            </div>
+            <div class="sm:col-span-1">
+              <button onclick="addManualRevenueEntry()" class="w-full px-3 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-bold shadow-xs hover-lift cursor-pointer">
+                + Add
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Revenue Filters -->
+        <div class="glass-card rounded-2xl border border-slate-200/80 p-4 flex flex-wrap items-end justify-between gap-3">
+          <div class="flex flex-wrap items-end gap-3">
+            <div>
+              <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">From Date</label>
+              <input id="revFilterDateFrom" type="date" onchange="renderRevenueSubTab()" class="px-3 py-1.5 text-xs font-semibold bg-white border border-slate-200 rounded-xl" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">To Date</label>
+              <input id="revFilterDateTo" type="date" onchange="renderRevenueSubTab()" class="px-3 py-1.5 text-xs font-semibold bg-white border border-slate-200 rounded-xl" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Department</label>
+              <select id="revFilterDept" onchange="renderRevenueSubTab()" class="px-3 py-1.5 text-xs font-semibold bg-white border border-slate-200 rounded-xl">
+                <option value="ALL">All Departments</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Entry Source</label>
+              <select id="revFilterSource" onchange="renderRevenueSubTab()" class="px-3 py-1.5 text-xs font-semibold bg-white border border-slate-200 rounded-xl">
+                <option value="ALL">All (Claims + Manual)</option>
+                <option value="CLAIM">Fetched from Claims</option>
+                <option value="MANUAL">Manual Entries</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Min (₹)</label>
+              <input id="revFilterMinAmount" type="number" min="0" oninput="renderRevenueSubTab()" placeholder="0" class="w-24 px-3 py-1.5 text-xs font-semibold bg-white border border-slate-200 rounded-xl" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Max (₹)</label>
+              <input id="revFilterMaxAmount" type="number" min="0" oninput="renderRevenueSubTab()" placeholder="Any" class="w-24 px-3 py-1.5 text-xs font-semibold bg-white border border-slate-200 rounded-xl" />
+            </div>
+          </div>
+          <button onclick="resetRevenueFilters()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold transition cursor-pointer">
+            Reset Filters
+          </button>
+        </div>
+
+        <!-- Revenue Table (Columns: Date, Dept, Menu, Amount + Actions for manual entries) -->
+        <div class="modern-table-wrap glass-card">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-gradient-to-r from-slate-50/90 via-emerald-50/35 to-teal-50/35 border-b border-slate-200/80 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                  <th class="py-3.5 px-5 w-36">DATE</th>
+                  <th class="py-3.5 px-5 w-52">DEPT</th>
+                  <th class="py-3.5 px-5">MENU</th>
+                  <th class="py-3.5 px-5 text-right w-44">AMOUNT (₹)</th>
+                  <th class="py-3.5 px-5 text-right w-32">SOURCE / ACTION</th>
+                </tr>
+              </thead>
+              <tbody id="revenueTableBody" class="divide-y divide-slate-100 text-sm">
+                <!-- Populated by JS -->
+              </tbody>
+              <tfoot id="revenueTableFoot" class="bg-emerald-50/60 border-t border-slate-200/80 font-extrabold text-sm">
+                <!-- Populated by JS -->
+              </tfoot>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- =============================================================== -->
+      <!-- SUB-TAB C: CLAIMS (Auto-Calculated from History for Chargeable) -->
+      <!-- =============================================================== -->
+      <div id="accSubPanel-claims" class="hidden space-y-5 animate-tab-in">
+
+        <!-- Claims Filter Bar -->
+        <div class="glass-card rounded-2xl border border-slate-200/80 p-4 flex flex-wrap items-end justify-between gap-3">
+          <div class="flex flex-wrap items-end gap-3">
+            <div>
+              <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">From Date</label>
+              <input id="claimFilterDateFrom" type="date" onchange="renderClaimsSubTab()" class="px-3 py-1.5 text-xs font-semibold bg-white border border-slate-200 rounded-xl" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">To Date</label>
+              <input id="claimFilterDateTo" type="date" onchange="renderClaimsSubTab()" class="px-3 py-1.5 text-xs font-semibold bg-white border border-slate-200 rounded-xl" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Chargeable Dept</label>
+              <select id="claimFilterDept" onchange="renderClaimsSubTab()" class="px-3 py-1.5 text-xs font-semibold bg-white border border-slate-200 rounded-xl">
+                <option value="ALL">All Chargeable Depts</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Payment Status</label>
+              <select id="claimFilterStatus" onchange="renderClaimsSubTab()" class="px-3 py-1.5 text-xs font-semibold bg-white border border-slate-200 rounded-xl">
+                <option value="ALL">All Statuses</option>
+                <option value="pending">Pending</option>
+                <option value="partial">Partially Done</option>
+                <option value="paid">Paid</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Min Cost (₹)</label>
+              <input id="claimFilterMinCost" type="number" min="0" oninput="renderClaimsSubTab()" placeholder="0" class="w-24 px-3 py-1.5 text-xs font-semibold bg-white border border-slate-200 rounded-xl" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Max Cost (₹)</label>
+              <input id="claimFilterMaxCost" type="number" min="0" oninput="renderClaimsSubTab()" placeholder="Any" class="w-24 px-3 py-1.5 text-xs font-semibold bg-white border border-slate-200 rounded-xl" />
+            </div>
+          </div>
+          <button onclick="resetClaimFilters()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold transition cursor-pointer">
+            Reset Filters
+          </button>
+        </div>
+
+        <!-- Claims Table -->
+        <div class="modern-table-wrap glass-card">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-gradient-to-r from-slate-50/90 via-blue-50/35 to-indigo-50/35 border-b border-slate-200/80 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                  <th class="py-3.5 px-4 w-32">DATE</th>
+                  <th class="py-3.5 px-4 w-44">DEPT</th>
+                  <th class="py-3.5 px-4">MENU (TOTAL L / PCS PROVIDED)</th>
+                  <th class="py-3.5 px-4 text-right w-44">CALCULATED CHARGEABLE COST</th>
+                  <th class="py-3.5 px-4 text-right w-44">FINAL CHARGEABLE COST (ROUNDED / EDITABLE)</th>
+                  <th class="py-3.5 px-4 w-64">STATUS & PAID AMOUNT</th>
+                </tr>
+              </thead>
+              <tbody id="claimsTableBody" class="divide-y divide-slate-100 text-sm">
+                <!-- Populated by JS -->
+              </tbody>
+              <tfoot id="claimsTableFoot" class="bg-blue-50/50 border-t border-slate-200/80 font-extrabold text-sm">
+                <!-- Populated by JS -->
+              </tfoot>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- TAB 5: SETTINGS (Combined Departments + Multiplier + Timings)     -->
+    <!-- ================================================================= -->
+    <section id="tab-settings" class="tab-panel hidden space-y-8 pb-16 animate-tab-in">
+      <!-- Top Settings Banner -->
+      <div class="glass-card rounded-2xl border border-slate-200/80 shadow-xs p-5 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2">
+            <h2 class="text-lg font-extrabold text-slate-900">Settings — Departments, Cost Multiplier & Standard Timings</h2>
+          </div>
+
+        </div>
+        <button onclick="openDepartmentModal(null)" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-700 hover:to-amber-700 text-white font-semibold text-sm shadow-sm hover-lift flex items-center gap-1.5">
+          <span>+</span> <span>Add Department</span>
+        </button>
+      </div>
+
+      <!-- PART A: DEPARTMENTS & DEVOTEE HEADCOUNTS -->
+      <div class="space-y-4">
+        <div class="flex items-center justify-between px-1">
+          <div>
+            <h3 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
+              <span>🏛️</span> <span>Departments & Devotee Headcounts</span>
+            </h3>
+
+          </div>
+        </div>
+
+        <!-- Summary Strip -->
+        <div id="departmentsSummaryBar" class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Department Cards Grid -->
+        <div id="departmentsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- PART B: ADJUSTED COST MULTIPLIER & STANDARD MEAL TIMINGS -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start pt-4 border-t border-slate-200/70">
+        <!-- Adjusted Cost Multiplier Card -->
+        <div class="lg:col-span-5 glass-card rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
+          <div class="p-6 border-b border-slate-100 flex items-start justify-between gap-4">
+            <div>
+              <h3 class="text-base font-bold text-slate-900">⚡ Adjusted Cost Multiplier</h3>
+              <p class="text-xs text-slate-500 mt-1">Applies to every recipe and daily production plan.</p>
+            </div>
+            <span id="multiplierActivePill" class="px-3 py-1 rounded-full text-xs font-bold bg-blue-50 text-blue-600 border border-blue-200">
+              1.20x active
+            </span>
+          </div>
+          <div class="p-6 space-y-5">
+            <div>
+              <label for="multiplierInput" class="block text-xs font-bold text-slate-700 mb-2">Multiplier</label>
+              <div class="flex items-center gap-3">
+                <input id="multiplierInput" type="number" step="0.05" min="1" max="5" oninput="previewMultiplierChange()" class="w-40 px-4 py-2.5 text-lg font-extrabold text-slate-900 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-500" value="1.2" />
+                <span class="text-sm font-bold text-slate-700">× ingredient cost</span>
+              </div>
+              <p class="text-xs text-slate-500 mt-2">
+                Example: 1.2x adds 20% to ingredient cost for gas, water, electricity, and maintenance.
+              </p>
+            </div>
+
+            <!-- Live Cost Example Box -->
+            <div class="bg-orange-50/75 border border-orange-200/80 rounded-2xl p-5">
+              <div class="text-xs font-semibold text-slate-500 mb-2">Cost example</div>
+              <div class="flex flex-wrap items-baseline gap-3">
+                <span class="text-2xl sm:text-3xl font-extrabold text-slate-900">₹100</span>
+                <span class="text-xs sm:text-sm text-slate-600">ingredient cost</span>
+                <span class="text-slate-400 font-bold">→</span>
+                <span id="multiplierExampleOut" class="text-2xl sm:text-3xl font-extrabold text-orange-600">₹120</span>
+                <span class="text-xs sm:text-sm text-slate-600">adjusted cost</span>
+              </div>
+            </div>
+
+            <div class="pt-1">
+              <button onclick="saveMultiplierSetting()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-700 hover:to-amber-700 text-white font-bold text-sm shadow-sm hover-lift">
+                Save Multiplier
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Standard Meal Timings Card (With Beautified Custom Time Picker Buttons!) -->
+        <div class="lg:col-span-7 glass-card rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
+          <div class="p-6 border-b border-slate-100">
+            <h3 class="text-base font-bold text-slate-900">🕰️ Standard Meal Timings (Global Default)</h3>
+            <p class="text-xs text-slate-500 mt-1">
+              Click any time badge below to open the custom clock selector. Applies to all days unless overridden on a specific date.
+            </p>
+          </div>
+          <div class="p-6 space-y-4">
+            <!-- Breakfast -->
+            <div class="p-4 rounded-2xl bg-amber-50/65 border border-amber-200/80 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-0.5 rounded-lg text-xs font-bold bg-amber-100 text-amber-900 border border-amber-300">Breakfast (Standard)</span>
+                <span class="text-xs text-slate-500">Default daily schedule</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">1) Bhoga Ready Time</label>
+                  <button type="button" onclick="openCustomTimePicker(event, 'stdTime-breakfast-bhoga', 'Breakfast Bhoga Ready Time')" class="w-full px-3.5 py-2.5 text-sm font-bold bg-white hover:bg-amber-50/50 border border-slate-200 rounded-xl flex items-center justify-between shadow-2xs transition">
+                    <span class="flex items-center gap-2"><span>🔔</span> <span id="display-stdTime-breakfast-bhoga">07:15 AM</span></span>
+                    <span class="text-xs text-orange-600 font-semibold">Change ▾</span>
+                  </button>
+                  <input id="stdTime-breakfast-bhoga" type="hidden" value="07:15" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">2) Devotee Serving Time</label>
+                  <button type="button" onclick="openCustomTimePicker(event, 'stdTime-breakfast-serving', 'Breakfast Serving Time')" class="w-full px-3.5 py-2.5 text-sm font-bold bg-white hover:bg-amber-50/50 border border-slate-200 rounded-xl flex items-center justify-between shadow-2xs transition">
+                    <span class="flex items-center gap-2"><span>🍛</span> <span id="display-stdTime-breakfast-serving">08:00 AM</span></span>
+                    <span class="text-xs text-orange-600 font-semibold">Change ▾</span>
+                  </button>
+                  <input id="stdTime-breakfast-serving" type="hidden" value="08:00" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Lunch -->
+            <div class="p-4 rounded-2xl bg-emerald-50/65 border border-emerald-200/80 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-0.5 rounded-lg text-xs font-bold bg-emerald-100 text-emerald-900 border border-emerald-300">Lunch (Standard)</span>
+                <span class="text-xs text-slate-500">Default daily schedule</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">1) Bhoga Ready Time</label>
+                  <button type="button" onclick="openCustomTimePicker(event, 'stdTime-lunch-bhoga', 'Lunch Bhoga Ready Time')" class="w-full px-3.5 py-2.5 text-sm font-bold bg-white hover:bg-emerald-50/50 border border-slate-200 rounded-xl flex items-center justify-between shadow-2xs transition">
+                    <span class="flex items-center gap-2"><span>🔔</span> <span id="display-stdTime-lunch-bhoga">12:00 PM</span></span>
+                    <span class="text-xs text-orange-600 font-semibold">Change ▾</span>
+                  </button>
+                  <input id="stdTime-lunch-bhoga" type="hidden" value="12:00" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">2) Devotee Serving Time</label>
+                  <button type="button" onclick="openCustomTimePicker(event, 'stdTime-lunch-serving', 'Lunch Serving Time')" class="w-full px-3.5 py-2.5 text-sm font-bold bg-white hover:bg-emerald-50/50 border border-slate-200 rounded-xl flex items-center justify-between shadow-2xs transition">
+                    <span class="flex items-center gap-2"><span>🍛</span> <span id="display-stdTime-lunch-serving">01:00 PM</span></span>
+                    <span class="text-xs text-orange-600 font-semibold">Change ▾</span>
+                  </button>
+                  <input id="stdTime-lunch-serving" type="hidden" value="13:00" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Dinner -->
+            <div class="p-4 rounded-2xl bg-purple-50/65 border border-purple-200/80 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-0.5 rounded-lg text-xs font-bold bg-purple-100 text-purple-900 border border-purple-300">Dinner (Standard)</span>
+                <span class="text-xs text-slate-500">Default daily schedule</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">1) Bhoga Ready Time</label>
+                  <button type="button" onclick="openCustomTimePicker(event, 'stdTime-dinner-bhoga', 'Dinner Bhoga Ready Time')" class="w-full px-3.5 py-2.5 text-sm font-bold bg-white hover:bg-purple-50/50 border border-slate-200 rounded-xl flex items-center justify-between shadow-2xs transition">
+                    <span class="flex items-center gap-2"><span>🔔</span> <span id="display-stdTime-dinner-bhoga">07:30 PM</span></span>
+                    <span class="text-xs text-orange-600 font-semibold">Change ▾</span>
+                  </button>
+                  <input id="stdTime-dinner-bhoga" type="hidden" value="19:30" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">2) Devotee Serving Time</label>
+                  <button type="button" onclick="openCustomTimePicker(event, 'stdTime-dinner-serving', 'Dinner Serving Time')" class="w-full px-3.5 py-2.5 text-sm font-bold bg-white hover:bg-purple-50/50 border border-slate-200 rounded-xl flex items-center justify-between shadow-2xs transition">
+                    <span class="flex items-center gap-2"><span>🍛</span> <span id="display-stdTime-dinner-serving">08:15 PM</span></span>
+                    <span class="text-xs text-orange-600 font-semibold">Change ▾</span>
+                  </button>
+                  <input id="stdTime-dinner-serving" type="hidden" value="20:15" />
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-1">
+              <button onclick="saveStandardTimings()" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm shadow-sm hover-lift">
+                Save Standard Meal Timings
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PART C: PRODUCTION DATA ARCHITECTURE (10-TABLE SUPABASE) & GOOGLE SHEETS DAILY ARCHIVE -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start pt-4 border-t border-slate-200/70">
+        <!-- Card 1: Supabase 11-Table Normalized Architecture -->
+        <div class="lg:col-span-6 glass-card rounded-2xl border border-emerald-200/90 shadow-xs overflow-hidden">
+          <div class="p-5 bg-gradient-to-r from-emerald-50/90 to-teal-50/60 border-b border-emerald-100 flex items-center justify-between gap-3">
+            <div>
+              <div class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-700">Enterprise Database Engine</div>
+              <h3 class="text-base font-extrabold text-slate-900 mt-0.5">☁️ Supabase 11-Table Granular Sync</h3>
+            </div>
+            <span id="settingsDbModeBadge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-900 border border-emerald-300">
+              Checking...
+            </span>
+          </div>
+          <div class="p-5 space-y-4 text-xs text-slate-600">
+            <p class="leading-relaxed">
+              Instead of sending the entire dashboard inside one giant JSON row on every click, <strong>Normalized 11-Table Mode</strong> stores each domain in its own dedicated PostgreSQL table (<code>kitchen_ingredients</code>, <code>kitchen_recipes</code>, <code>kitchen_departments</code>, <code>kitchen_calendar_days</code>, <code>kitchen_history</code>, <code>kitchen_history_items</code>, <code>kitchen_expenses</code>, <code>kitchen_claims</code>, <code>kitchen_manual_revenue</code>, <code>kitchen_settings</code>) and only syncs the single row you edited.
+            </p>
+            <div id="settingsDbTelemetryBox" class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 font-mono text-[11px] text-slate-700">
+              Last Sync: Ready
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5 pt-1">
+              <button onclick="openSupabaseModal()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-xs hover-lift cursor-pointer">
+                ⚙️ Open 11-Table SQL Setup & Migration
+              </button>
+              <button onclick="migrateStateToNormalizedTables(true)" class="px-3.5 py-2.5 rounded-xl bg-white hover:bg-emerald-50 text-emerald-800 border border-emerald-200 font-bold text-xs transition cursor-pointer">
+                🚀 Push All Data to 11 Tables Now
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: Automated Daily Google Sheets Archive Backup -->
+        <div class="lg:col-span-6 glass-card rounded-2xl border border-teal-200/90 shadow-xs overflow-hidden">
+          <div class="p-5 bg-gradient-to-r from-teal-50/90 to-cyan-50/60 border-b border-teal-100 flex items-center justify-between gap-3">
+            <div>
+              <div class="text-[10px] font-extrabold uppercase tracking-wider text-teal-700">Permanent Disaster-Recovery Archive</div>
+              <h3 class="text-base font-extrabold text-slate-900 mt-0.5">📊 Daily Google Sheets Backup (History & Accounts)</h3>
+            </div>
+            <span id="settingsGsheetBadge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-teal-100 text-teal-900 border border-teal-300">
+              Not Configured
+            </span>
+          </div>
+          <div class="p-5 space-y-4 text-xs text-slate-600">
+            <p class="leading-relaxed">
+              Automatically backs up your <strong>History</strong> and <strong>Accounts</strong> (<code>Expenses</code>, <code>Claims</code>, <code>Revenue</code>) once every day (and whenever <em>"Update History"</em> is clicked) into 4 permanent tabs inside your Google Sheet. New rows are appended forever and old rows are never deleted.
+            </p>
+            <div id="settingsGsheetLastSyncBox" class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 font-mono text-[11px] text-slate-700">
+              Last Google Sheet Backup: Never
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5 pt-1">
+              <button onclick="openGoogleSheetModal()" class="px-4 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-xs shadow-xs hover-lift cursor-pointer">
+                📊 Configure Google Sheet Auto-Backup
+              </button>
+              <button onclick="backupToGoogleSheetNow(true)" class="px-3.5 py-2.5 rounded-xl bg-white hover:bg-teal-50 text-teal-800 border border-teal-200 font-bold text-xs transition cursor-pointer">
+                📤 Backup Now
+              </button>
+              <button onclick="exportHistoryAndAccountsCSV()" class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition cursor-pointer">
+                📥 Download CSV Archive
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PART C2: GEMINI AI RECIPE IMPORTER SETTINGS -->
+      <div id="aiImportSettingsSection" class="space-y-4 pt-6 border-t border-slate-200/80">
+        <div class="glass-card rounded-2xl border border-indigo-200/90 bg-gradient-to-r from-indigo-50/90 via-violet-50/50 to-indigo-50/80 p-5 shadow-xs">
+          <div class="flex flex-wrap items-start justify-between gap-4 mb-4">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-indigo-100 text-indigo-800 border border-indigo-200">
+                  ✨ Gemini Vision AI
+                </span>
+                <h3 class="text-base sm:text-lg font-extrabold text-slate-900">
+                  AI Recipe Importer (Screenshot / PDF)
+                </h3>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                Connect your Google Gemini API key to automatically read recipe screenshots or PDFs, match Hindi/English ingredient variants against your live Ingredients list, and add missing items at a standard placeholder rate.
+              </p>
+            </div>
+            <span id="aiSettingsStatusBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-600 border border-slate-200">
+              Not Configured
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 bg-white/85 rounded-xl border border-indigo-100 p-4">
+            <div class="md:col-span-5">
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                Gemini API Key
+              </label>
+              <div class="relative flex items-center">
+                <input id="aiSettingsApiKey" type="password" autocomplete="off" placeholder="AIzaSy..." class="w-full px-3.5 py-2 pr-16 rounded-xl border border-slate-300 bg-white text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-400" />
+                <button type="button" onclick="toggleAiApiKeyVisibility('aiSettingsApiKey', this)" class="absolute right-2 px-2 py-1 text-[11px] font-semibold text-indigo-700 hover:bg-indigo-50 rounded-lg">
+                  Show
+                </button>
+              </div>
+              <p class="text-[11px] text-slate-500 mt-1">
+                Get a free key from <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="text-indigo-600 underline font-semibold">Google AI Studio</a>. Stored in your browser &amp; synced to Supabase Settings.
+              </p>
+            </div>
+
+            <div class="md:col-span-4">
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                Gemini Model
+              </label>
+              <select id="aiSettingsModel" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-400">
+                <option value="gemini-3.8-flash">gemini-3.8-flash (Recommended)</option>
+                <option value="gemini-3.6-flash">gemini-3.6-flash (Fast Backup)</option>
+                <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (High-Throughput Backup)</option>
+              </select>
+              <p class="text-[11px] text-slate-500 mt-1">
+                Supports PNG, JPG, WEBP screenshots and PDF files natively.
+              </p>
+            </div>
+
+            <div class="md:col-span-3">
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                Default Rate for New Items (₹)
+              </label>
+              <input id="aiSettingsDefaultRate" type="number" min="0" step="0.5" value="11" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-400" />
+              <p class="text-[11px] text-slate-500 mt-1">
+                Placeholder ₹/unit for unmatched ingredients (default ₹11).
+              </p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 mt-4">
+            <div id="aiSettingsTestMsg" class="text-xs text-slate-600 font-medium"></div>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button type="button" onclick="testGeminiApiConnection()" class="px-3.5 py-2 rounded-xl border border-indigo-200 bg-white hover:bg-indigo-50 text-indigo-700 font-semibold text-xs shadow-2xs">
+                🔌 Test Connection
+              </button>
+              <button type="button" onclick="saveAiImportSettingsFromCard()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white font-semibold text-xs shadow-sm">
+                💾 Save AI Settings
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PART D: USER ACCESS MANAGEMENT (UAM) — VISIBLE ONLY TO SUPER ADMIN -->
+      <div id="uamSettingsSection" class="space-y-5 pt-6 border-t border-slate-200/80">
+        <div class="glass-card rounded-2xl border border-amber-200/90 bg-gradient-to-r from-amber-50/90 via-orange-50/60 to-amber-50/80 p-5 shadow-xs flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-amber-200/80 text-amber-950 border border-amber-300">
+                👑 Super Admin Exclusive
+              </span>
+              <h3 class="text-base sm:text-lg font-extrabold text-slate-900">
+                🔐 User Access Management (UAM)
+              </h3>
+            </div>
+            <p class="text-xs text-slate-600 mt-1">
+              Configure login usernames and passwords for <strong>1 Super Admin</strong>, up to <strong>3 Admins</strong> (full access except UAM), and up to <strong>5 Managers</strong> (access to Recipes, Ingredients, History, Accounts &amp; Settings; no Menu Calendar or Daily Kitchen).
+            </p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="saveAllUamCredentials()" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-700 hover:to-amber-700 text-white font-extrabold text-xs sm:text-sm shadow-sm hover-lift cursor-pointer flex items-center gap-1.5">
+              <span>💾</span>
+              <span>Save All User Credentials</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Role Summary & Slot Counter Strip -->
+        <div id="uamSummaryStrip" class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Super Admin (1 Max), Admins (3 Max), and Managers (5 Max) Configuration Cards -->
+        <div id="uamSlotsContainer" class="space-y-6">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================================================================= -->
+  <!-- CUSTOM BEAUTIFIED TIME PICKER POPOVER                             -->
+  <!-- ================================================================= -->
+  <div id="customTimePopover" class="fixed inset-0 z-50 bg-slate-900/35 backdrop-blur-xs hidden items-center justify-center p-4 no-print" onclick="if(event.target===this) closeCustomTimePicker()">
+    <div class="bg-white rounded-3xl border border-orange-200/90 shadow-2xl max-w-sm w-full overflow-hidden animate-popover">
+      <div class="px-5 py-4 bg-gradient-to-r from-orange-500 to-amber-600 text-white flex items-center justify-between">
+        <div>
+          <div class="text-[10px] font-bold uppercase tracking-wider text-orange-100">Select Kitchen Time</div>
+          <h4 id="tpModalTitle" class="text-sm font-extrabold">Bhoga Ready Time</h4>
+        </div>
+        <button type="button" onclick="closeCustomTimePicker()" class="w-7 h-7 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center text-xs font-bold">✕</button>
+      </div>
+
+      <div class="p-5 space-y-4">
+        <!-- Big Digital Preview Display -->
+        <div class="bg-orange-50/70 border border-orange-200/80 rounded-2xl py-3 px-4 text-center">
+          <div id="tpBigPreview" class="text-3xl font-extrabold text-slate-900 tracking-tight">07:15 AM</div>
+          <div class="text-[11px] text-slate-500 mt-0.5">Click hour, minute & AM/PM below</div>
+        </div>
+
+        <!-- Quick Temple Presets -->
+        <div>
+          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Quick Temple Presets</div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="setTpPreset(7, 15, 'AM')" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 transition">07:15 AM</button>
+            <button type="button" onclick="setTpPreset(8, 0, 'AM')" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 transition">08:00 AM</button>
+            <button type="button" onclick="setTpPreset(12, 0, 'PM')" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 transition">12:00 PM</button>
+            <button type="button" onclick="setTpPreset(1, 0, 'PM')" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 transition">01:00 PM</button>
+            <button type="button" onclick="setTpPreset(7, 30, 'PM')" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-purple-50 hover:bg-purple-100 text-purple-900 border border-purple-200 transition">07:30 PM</button>
+            <button type="button" onclick="setTpPreset(8, 15, 'PM')" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-purple-50 hover:bg-purple-100 text-purple-900 border border-purple-200 transition">08:15 PM</button>
+          </div>
+        </div>
+
+        <!-- Hour Grid (1 - 12) -->
+        <div>
+          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Hour</div>
+          <div id="tpHoursGrid" class="grid grid-cols-6 gap-1.5">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Minute Grid + AM/PM Toggle -->
+        <div class="grid grid-cols-12 gap-3 items-start">
+          <div class="col-span-8">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Minute</div>
+            <div id="tpMinutesGrid" class="grid grid-cols-4 gap-1.5">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+          <div class="col-span-4">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Period</div>
+            <div class="flex flex-col gap-1.5">
+              <button type="button" id="tpBtnAM" onclick="setTpPeriod('AM')" class="py-2 rounded-xl text-xs font-extrabold border transition">AM</button>
+              <button type="button" id="tpBtnPM" onclick="setTpPeriod('PM')" class="py-2 rounded-xl text-xs font-extrabold border transition">PM</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-100 flex items-center justify-end gap-2">
+        <button type="button" onclick="closeCustomTimePicker()" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-200 transition">Cancel</button>
+        <button type="button" onclick="applyCustomTimePicker()" class="px-5 py-2 rounded-xl text-xs font-bold bg-orange-600 hover:bg-orange-700 text-white shadow-xs transition">Apply Time</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================================================================= -->
+  <!-- CUSTOM BEAUTIFIED DATE PICKER POPOVER                             -->
+  <!-- ================================================================= -->
+  <div id="customDatePopover" class="fixed inset-0 z-50 bg-slate-900/35 backdrop-blur-xs hidden items-center justify-center p-4 no-print" onclick="if(event.target===this) closeCustomDatePicker()">
+    <div class="bg-white rounded-3xl border border-orange-200/90 shadow-2xl max-w-sm w-full overflow-hidden animate-popover">
+      <div class="px-5 py-4 bg-gradient-to-r from-orange-500 to-amber-600 text-white flex items-center justify-between">
+        <div>
+          <div id="dpHeaderSubtitle" class="text-[10px] font-bold uppercase tracking-wider text-orange-100">Kitchen Production Date</div>
+          <h4 id="dpHeaderSelectedText" class="text-base font-extrabold mt-0.5">Sun, Oct 4, 2026</h4>
+        </div>
+        <button type="button" onclick="closeCustomDatePicker()" class="w-7 h-7 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center text-xs font-bold">✕</button>
+      </div>
+
+      <div class="p-5 space-y-4">
+        <!-- Month Switcher -->
+        <div class="flex items-center justify-between">
+          <button type="button" onclick="changeDpMonth(-1)" class="w-8 h-8 rounded-xl border border-slate-200 hover:bg-orange-50 text-slate-700 font-bold text-sm flex items-center justify-center transition">←</button>
+          <div id="dpMonthYearLabel" class="text-sm font-extrabold text-slate-900">October 2026</div>
+          <button type="button" onclick="changeDpMonth(1)" class="w-8 h-8 rounded-xl border border-slate-200 hover:bg-orange-50 text-slate-700 font-bold text-sm flex items-center justify-center transition">→</button>
+        </div>
+
+        <!-- Weekday Headers -->
+        <div class="grid grid-cols-7 text-center text-[11px] font-bold text-slate-400">
+          <div>Su</div><div>Mo</div><div>Tu</div><div>We</div><div>Th</div><div>Fr</div><div>Sa</div>
+        </div>
+
+        <!-- Days Grid -->
+        <div id="dpDaysGrid" class="grid grid-cols-7 gap-1 text-center">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Quick Jump Footer -->
+        <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+          <button type="button" onclick="jumpDatePickerToToday()" class="flex-1 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition cursor-pointer">
+            Jump to Today
+          </button>
+          <button type="button" onclick="jumpDatePickerToTomorrow()" class="flex-1 px-3 py-1.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold transition shadow-2xs cursor-pointer">
+            Jump to Tomorrow
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================================================================= -->
+  <!-- MODALS (With Smooth Spring Animations)                            -->
+  <!-- ================================================================= -->
+
+  <!-- 1. Ingredient Add/Edit Modal -->
+  <div id="ingredientModal" class="fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-xs hidden items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl max-w-md w-full overflow-hidden animate-modal-in">
+      <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+        <h3 id="ingModalTitle" class="text-base font-bold text-slate-900">Add Ingredient</h3>
+        <button onclick="closeIngredientModal()" class="text-slate-400 hover:text-slate-600 text-lg font-bold">✕</button>
+      </div>
+      <div class="p-6 space-y-4">
+        <input id="ingModalId" type="hidden" />
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Ingredient Name</label>
+          <input id="ingModalName" type="text" placeholder="e.g., Alu (Potato)" class="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-500" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Purchase Unit (6 Units)</label>
+            <select id="ingModalUnit" class="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-orange-500">
+              <option value="Kg">Kg (Kilogram)</option>
+              <option value="g">g (Gram)</option>
+              <option value="mg">mg (Milligram)</option>
+              <option value="L">L (Liter)</option>
+              <option value="ml">ml (Milliliter)</option>
+              <option value="piece">piece (Piece)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Price per Unit (₹)</label>
+            <input id="ingModalPrice" type="number" step="0.01" min="0" placeholder="e.g., 30" class="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-500" />
+          </div>
+        </div>
+      </div>
+      <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-100 flex items-center justify-end gap-2">
+        <button onclick="closeIngredientModal()" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-200 transition">Cancel</button>
+        <button onclick="saveIngredientModal()" class="px-4 py-2 rounded-xl text-xs font-bold bg-orange-600 hover:bg-orange-700 text-white transition">Save Ingredient</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Department Add/Edit Modal -->
+  <div id="departmentModal" class="fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-xs hidden items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl max-w-md w-full overflow-hidden animate-modal-in">
+      <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+        <h3 id="deptModalTitle" class="text-base font-bold text-slate-900">Add Department</h3>
+        <button onclick="closeDepartmentModal()" class="text-slate-400 hover:text-slate-600 text-lg font-bold">✕</button>
+      </div>
+      <div class="p-6 space-y-4">
+        <input id="deptModalId" type="hidden" />
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Department Name</label>
+          <input id="deptModalName" type="text" placeholder="e.g., Temple Devotees" class="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-500" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Ideal Headcount (People)</label>
+            <input id="deptModalCount" type="number" step="1" min="0" placeholder="e.g., 60" class="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Billing Status</label>
+            <select id="deptModalChargeable" onchange="onDeptModalChargeableChange()" class="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-orange-500">
+              <option value="false">Non-Chargeable</option>
+              <option value="true">Chargeable</option>
+            </select>
+          </div>
+        </div>
+        <div id="deptModalProfitMultWrap" class="hidden p-3.5 rounded-2xl bg-emerald-50/80 border border-emerald-200 space-y-1.5">
+          <label class="block text-xs font-bold text-emerald-950">Department Profit Multiplier (for Claims Billing) *</label>
+          <div class="flex items-center gap-2">
+            <input id="deptModalProfitMultiplier" type="number" step="0.05" min="1" max="5" value="1.20" class="w-32 px-3 py-1.5 text-sm font-extrabold bg-white border border-emerald-300 rounded-xl text-emerald-950 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            <span class="text-xs font-bold text-emerald-800">× Adjusted Cost</span>
+          </div>
+          <p class="text-[11px] text-emerald-700">
+            Distinct from the kitchen maintenance multiplier. Multiplies the dish Adjusted Cost to compute this department's Calculated Chargeable Cost in Claims.
+          </p>
+        </div>
+      </div>
+      <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-100 flex items-center justify-end gap-2">
+        <button onclick="closeDepartmentModal()" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-200 transition">Cancel</button>
+        <button onclick="saveDepartmentModal()" class="px-4 py-2 rounded-xl text-xs font-bold bg-orange-600 hover:bg-orange-700 text-white transition">Save Department</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Recipe Add/Edit Modal -->
+  <div id="recipeModal" class="fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-xs hidden items-center justify-center p-3 sm:p-5 no-print">
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl max-w-4xl w-full max-h-[92vh] flex flex-col overflow-hidden animate-modal-in">
+      <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+        <div>
+          <h3 id="recipeModalTitle" class="text-base sm:text-lg font-extrabold text-slate-900">Create / Edit Recipe</h3>
+        </div>
+        <button onclick="closeRecipeModal()" class="text-slate-400 hover:text-slate-600 text-lg font-bold">✕</button>
+      </div>
+
+      <div class="p-6 overflow-y-auto space-y-5 flex-1">
+        <input id="recipeModalId" type="hidden" />
+
+        <!-- Top Metadata Row -->
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 bg-orange-50/50 p-4 rounded-2xl border border-orange-200/80">
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-bold text-slate-700 mb-1">Dish / Recipe Name *</label>
+            <input id="recipeModalName" type="text" placeholder="e.g., Alu Bagan Badi" class="w-full px-3.5 py-2 text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-500 font-semibold" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Standard Yield & Unit *</label>
+            <div class="flex items-center gap-1.5">
+              <input id="recipeModalStdYield" type="number" step="0.1" min="0.1" placeholder="30" class="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-xl font-bold" />
+              <select id="recipeModalYieldUnit" onchange="onRecipeYieldUnitChange()" class="px-2.5 py-2 text-sm bg-white border border-slate-200 rounded-xl font-bold">
+                <option value="L">L (Liters)</option>
+                <option value="pcs">pcs (Pieces)</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Std Serving / Person *</label>
+            <div class="flex items-center gap-1.5">
+              <input id="recipeModalServingQty" type="number" step="1" min="0.1" placeholder="200" class="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-xl font-bold" />
+              <span id="recipeModalServingUnitBadge" class="px-2.5 py-2 text-xs font-bold bg-slate-200 text-slate-800 rounded-xl whitespace-nowrap">ml</span>
+            </div>
+            <span class="text-[10px] text-slate-500">Per devotee serving</span>
+          </div>
+        </div>
+
+        <!-- Cooking Process Steps & Linked Ingredients -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h4 class="text-sm font-bold text-slate-900">Cooking Process Steps & Ingredients</h4>
+              <p class="text-xs text-slate-500">Add one or more ingredients to each step. In the recipe table, the cooking process text will span across all ingredients in that step.</p>
+            </div>
+            <button type="button" onclick="addRecipeModalStep()" class="px-3.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition">
+              + Add Cooking Step Group
+            </button>
+          </div>
+
+          <div id="recipeModalStepsContainer" class="space-y-4">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex items-center justify-end gap-3">
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="closeRecipeModal()" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-200 transition">Cancel</button>
+          <button type="button" onclick="saveRecipeFromModal()" class="px-5 py-2.5 rounded-xl text-xs font-bold bg-orange-600 hover:bg-orange-700 text-white shadow-sm transition">Save Recipe</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3B. Recipe Delete Confirmation Modal -->
+  <div id="deleteRecipeConfirmModal" class="fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-xs hidden items-center justify-center p-4 no-print" onclick="if(event.target===this) closeDeleteRecipeConfirmModal()">
+    <div class="bg-white rounded-3xl border border-red-200 shadow-2xl max-w-md w-full overflow-hidden animate-modal-in">
+      <div class="px-6 py-4 bg-red-50/80 border-b border-red-100 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="w-8 h-8 rounded-xl bg-red-100 text-red-600 flex items-center justify-center text-sm font-bold">🗑️</span>
+          <h3 class="text-base font-extrabold text-slate-900">Confirm Recipe Deletion</h3>
+        </div>
+        <button type="button" onclick="closeDeleteRecipeConfirmModal()" class="text-slate-400 hover:text-slate-600 text-lg font-bold">✕</button>
+      </div>
+      <div class="p-6 space-y-3">
+        <input id="deleteRecipeConfirmId" type="hidden" />
+        <p class="text-sm text-slate-700 leading-relaxed">
+          Are you sure you want to delete <strong id="deleteRecipeConfirmName" class="text-slate-900 font-extrabold">this recipe</strong>?
+        </p>
+        <p class="text-xs text-slate-500">
+          This will remove the recipe from the Recipes list. Past archived cooking records in the History tab will remain unaffected.
+        </p>
+      </div>
+      <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-100 flex items-center justify-end gap-2">
+        <button type="button" onclick="closeDeleteRecipeConfirmModal()" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-200 transition cursor-pointer">
+          Cancel
+        </button>
+        <button type="button" onclick="confirmDeleteRecipeNow()" class="px-4 py-2 rounded-xl text-xs font-bold bg-red-600 hover:bg-red-700 text-white shadow-xs transition cursor-pointer">
+          Yes, Delete Recipe
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3C. Universal Delete Confirmation Modal (Ingredients, Accounts, Departments, Calendar, Daily Kitchen, UAM) -->
+  <div id="universalDeleteConfirmModal" class="fixed inset-0 z-[160] bg-slate-900/45 backdrop-blur-xs hidden items-center justify-center p-4 no-print" onclick="if(event.target===this) closeUniversalDeleteConfirmModal()">
+    <div class="bg-white rounded-3xl border border-red-200 shadow-2xl max-w-md w-full overflow-hidden animate-modal-in">
+      <div class="px-6 py-4 bg-red-50/80 border-b border-red-100 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="w-8 h-8 rounded-xl bg-red-100 text-red-600 flex items-center justify-center text-sm font-bold">🗑️</span>
+          <h3 id="universalDeleteModalTitle" class="text-base font-extrabold text-slate-900">Confirm Deletion</h3>
+        </div>
+        <button type="button" onclick="closeUniversalDeleteConfirmModal()" class="text-slate-400 hover:text-slate-600 text-lg font-bold cursor-pointer">✕</button>
+      </div>
+      <div class="p-6 space-y-3">
+        <p class="text-sm text-slate-700 leading-relaxed">
+          Are you sure you want to delete <strong id="universalDeleteModalItemName" class="text-slate-900 font-extrabold">this item</strong>?
+        </p>
+        <p id="universalDeleteModalDesc" class="text-xs text-slate-500">
+          This action will remove the selected item. Past archived records in the History tab will remain unaffected.
+        </p>
+      </div>
+      <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-100 flex items-center justify-end gap-2">
+        <button type="button" onclick="closeUniversalDeleteConfirmModal()" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-200 transition cursor-pointer">
+          Cancel
+        </button>
+        <button id="universalDeleteModalConfirmBtn" type="button" onclick="confirmUniversalDeleteNow()" class="px-4 py-2 rounded-xl text-xs font-bold bg-red-600 hover:bg-red-700 text-white shadow-xs transition cursor-pointer">
+          Yes, Delete
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Expense Edit Modal -->
+  <div id="expenseModal" class="fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-xs hidden items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl max-w-md w-full overflow-hidden animate-modal-in">
+      <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+        <h3 class="text-base font-bold text-slate-900">Edit Expense Entry</h3>
+        <button onclick="closeExpenseModal()" class="text-slate-400 hover:text-slate-600 text-lg font-bold">✕</button>
+      </div>
+      <div class="p-6 space-y-4">
+        <input id="expModalId" type="hidden" />
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Date</label>
+            <input id="expModalDate" type="date" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Expense Type</label>
+            <select id="expModalType" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl bg-white">
+              <option value="Bulk - Grocery">Bulk - Grocery</option>
+              <option value="Bulk - Vegetable">Bulk - Vegetable</option>
+              <option value="Petty - Grocery">Petty - Grocery</option>
+              <option value="Petty - Vegetable">Petty - Vegetable</option>
+              <option value="Fruits">Fruits</option>
+              <option value="Maintenance">Maintenance</option>
+              <option value="Salaries">Salaries</option>
+              <option value="Gas Cylinders">Gas Cylinders</option>
+              <option value="Others">Others</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Particulars</label>
+          <input id="expModalParticulars" type="text" class="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-xl" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Debit Amount (₹)</label>
+          <input id="expModalDebit" type="number" step="0.01" min="0" class="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-xl font-bold" />
+        </div>
+      </div>
+      <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-100 flex items-center justify-end gap-2">
+        <button onclick="closeExpenseModal()" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-200 transition">Cancel</button>
+        <button onclick="saveExpenseModal()" class="px-4 py-2 rounded-xl text-xs font-bold bg-orange-600 hover:bg-orange-700 text-white transition">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. Supabase Production 11-Table Cloud Sync & Migration Modal -->
+  <div id="supabaseModal" class="fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-xs hidden items-center justify-center p-3 sm:p-5 no-print" onclick="if(event.target===this) closeSupabaseModal()">
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl max-w-3xl w-full max-h-[92vh] flex flex-col overflow-hidden animate-modal-in">
+      <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-gradient-to-r from-emerald-50 to-teal-50">
+        <div>
+          <div class="flex items-center gap-2">
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">☁️ Production Supabase Cloud Database Architecture</h3>
+            <span id="sbModalModeBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-100 text-emerald-900 border border-emerald-300">Active</span>
+          </div>
+          <p class="text-xs text-slate-600 mt-0.5">Hardcoded with your Srimati Radharani ki Rasoi Supabase credentials & 10-table row-level sync engine.</p>
+        </div>
+        <button onclick="closeSupabaseModal()" class="text-slate-400 hover:text-slate-600 text-lg font-bold">✕</button>
+      </div>
+
+      <div class="p-6 overflow-y-auto space-y-5 flex-1 text-xs">
+        <!-- Architecture Status Banner -->
+        <div id="sbModalArchExplainer" class="p-4 rounded-2xl bg-emerald-50/90 border border-emerald-200 text-emerald-950 space-y-2">
+          <div class="font-extrabold text-sm flex items-center justify-between">
+            <span>🚀 Why 11 Normalized Tables vs. 1 Single JSON Row?</span>
+            <span id="sbLastGranularSyncLabel" class="font-mono text-[11px] bg-white px-2.5 py-0.5 rounded-lg border border-emerald-200 text-emerald-800">Ready</span>
+          </div>
+          <p class="text-emerald-900 leading-relaxed">
+            In production apps with thousands of ingredients, hundreds of recipes, and years of History & Accounts, storing everything in 1 row (<code>kitchen_state</code>) re-uploads megabytes of data on every single click.
+            Our <strong>11-Table Production Engine</strong> splits your data into 10 dedicated tables so editing 1 ingredient or adding 1 expense only sends <strong>that single row (~150 bytes)</strong>!
+          </p>
+        </div>
+
+        <!-- Step 1: 1-Click SQL Schema Copy & Migration -->
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/90 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="font-extrabold text-slate-900 text-xs sm:text-sm">Step 1: Create the 11 Production Tables in Supabase (One-Time Setup)</div>
+              <div class="text-slate-500">Copy the SQL below → Open <strong>Supabase Dashboard → SQL Editor → New Query</strong> → Paste & click <strong>Run</strong>.</div>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="copyNormalizedSupabaseSQL()" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs shadow-xs transition cursor-pointer">
+                📋 Copy 11-Table SQL Script
+              </button>
+              <button type="button" onclick="migrateStateToNormalizedTables(true)" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-xs transition cursor-pointer">
+                🚀 Migrate & Activate 11 Tables
+              </button>
+            </div>
+          </div>
+          <details class="group">
+            <summary class="cursor-pointer font-bold text-emerald-700 hover:underline select-none">
+              ▾ View 11-Table PostgreSQL Schema (kitchen_ingredients, kitchen_recipes, kitchen_history, kitchen_expenses, kitchen_claims, etc.)
+            </summary>
+            <pre id="sbSqlCodePreview" class="mt-2 p-3 rounded-xl bg-slate-900 text-emerald-300 font-mono text-[11px] overflow-x-auto max-h-48 leading-relaxed"></pre>
+          </details>
+        </div>
+
+        <!-- Step 2: Hardcoded Credentials (Pre-filled permanently) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">1. Supabase Project URL (Hardcoded Default)</label>
+            <input id="sbUrlInput" type="text" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 font-mono bg-slate-50" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">2. Supabase Anon Public Key (Hardcoded Default)</label>
+            <input id="sbKeyInput" type="text" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 font-mono bg-slate-50" />
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-xs text-slate-500">
+          <span id="sbConnectionHint">Auto-detects 10 normalized tables (with automatic fallback to <code>kitchen_state</code>)</span>
+          <div class="flex items-center gap-3">
+            <button type="button" onclick="pullFromSupabaseNow()" class="text-blue-600 hover:underline font-bold cursor-pointer">⬇️ Pull Latest from Cloud</button>
+            <button type="button" onclick="resetToHardcodedSupabaseDefaults()" class="text-emerald-700 hover:underline font-bold cursor-pointer">🔄 Restore Default Keys</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-between gap-2">
+        <button onclick="disconnectSupabase()" class="px-3 py-2 rounded-xl text-xs font-semibold text-red-600 hover:bg-red-50 transition cursor-pointer">Disconnect</button>
+        <div class="flex items-center gap-2">
+          <button onclick="closeSupabaseModal()" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-200 transition cursor-pointer">Close</button>
+          <button onclick="saveSupabaseConfig()" class="px-5 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white transition cursor-pointer">Save & Sync Now</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. Automated Daily Google Sheets Archive Backup Modal -->
+  <div id="googleSheetModal" class="fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-xs hidden items-center justify-center p-3 sm:p-5 no-print" onclick="if(event.target===this) closeGoogleSheetModal()">
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl max-w-3xl w-full max-h-[92vh] flex flex-col overflow-hidden animate-modal-in">
+      <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-gradient-to-r from-teal-50 to-cyan-50">
+        <div>
+          <div class="flex items-center gap-2">
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">📊 Google Sheets Daily Archive Backup (History & Accounts)</h3>
+            <span id="gsModalStatusPill" class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-teal-100 text-teal-900 border border-teal-300">Archive</span>
+          </div>
+          <p class="text-xs text-slate-600 mt-0.5">Permanently appends new History, Expenses, Claims & Revenue records into your Google Sheet once a day.</p>
+        </div>
+        <button onclick="closeGoogleSheetModal()" class="text-slate-400 hover:text-slate-600 text-lg font-bold">✕</button>
+      </div>
+
+      <div class="p-6 overflow-y-auto space-y-5 flex-1 text-xs">
+        <!-- How it works banner -->
+        <div class="p-4 rounded-2xl bg-teal-50/90 border border-teal-200 text-teal-950 space-y-1.5">
+          <div class="font-extrabold text-sm">🛡️ Permanent Append-Only Google Sheet Archive</div>
+          <p class="text-teal-900 leading-relaxed">
+            Even if anything ever happens to Supabase tomorrow, your Google Sheet holds a permanent, human-readable archive across 4 tabs:
+            <strong>1) History_Archive</strong>, <strong>2) Expenses_Archive</strong>, <strong>3) Claims_Archive</strong>, and <strong>4) Revenue_Archive</strong>.
+            New rows are appended daily and historical rows are <strong>never deleted</strong>.
+          </p>
+        </div>
+
+        <!-- Step 1: Copy Google Apps Script -->
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/90 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="font-extrabold text-slate-900 text-xs sm:text-sm">One-Time Setup (Takes 2 Minutes in Google Sheets):</div>
+              <ol class="list-decimal list-inside text-slate-600 space-y-0.5 mt-1">
+                <li>Create a new blank Google Sheet (<a href="https://sheets.new" target="_blank" rel="noopener" class="text-teal-700 font-bold underline">sheets.new</a>) and name it <strong>Srimati Radharani ki Rasoi — Archive</strong>.</li>
+                <li>In the top menu, click <strong>Extensions → Apps Script</strong>, delete any existing code, and paste the script below.</li>
+                <li>Click <strong>Deploy → New deployment</strong> → Select type: <strong>Web app</strong> → Set <em>"Who has access"</em> to <strong>Anyone</strong> → Click <strong>Deploy</strong>.</li>
+                <li>Copy the generated <strong>Web App URL</strong> (ends with <code>/exec</code>) and paste it below!</li>
+              </ol>
+            </div>
+            <button type="button" onclick="copyGoogleAppsScriptCode()" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs shadow-xs transition cursor-pointer shrink-0">
+              📋 Copy Google Apps Script Code
+            </button>
+          </div>
+          <details class="group">
+            <summary class="cursor-pointer font-bold text-teal-700 hover:underline select-none">
+              ▾ View Google Apps Script Code (Paste into Extensions → Apps Script)
+            </summary>
+            <pre id="gsAppsScriptPreview" class="mt-2 p-3 rounded-xl bg-slate-900 text-teal-300 font-mono text-[11px] overflow-x-auto max-h-48 leading-relaxed"></pre>
+          </details>
+        </div>
+
+        <!-- Step 2: Webhook URL & Auto-Schedule Options -->
+        <div class="space-y-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Google Apps Script Web App URL (ends with <code>/exec</code>)</label>
+            <input id="gsWebhookUrlInput" type="url" placeholder="https://script.google.com/macros/s/AKfycb.../exec" class="w-full px-3.5 py-2.5 text-xs sm:text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-500 font-mono bg-white" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+            <label class="flex items-start gap-2.5 p-3.5 rounded-2xl bg-slate-50 border border-slate-200 cursor-pointer">
+              <input id="gsAutoDailyToggle" type="checkbox" checked class="mt-0.5 w-4 h-4 accent-teal-600 rounded" />
+              <div>
+                <div class="font-extrabold text-slate-900">Automatic Once-a-Day Backup</div>
+                <div class="text-[11px] text-slate-500">Automatically pushes any new or updated History & Accounts records once every day when the dashboard is opened.</div>
+              </div>
+            </label>
+
+            <label class="flex items-start gap-2.5 p-3.5 rounded-2xl bg-slate-50 border border-slate-200 cursor-pointer">
+              <input id="gsAutoOnHistoryToggle" type="checkbox" checked class="mt-0.5 w-4 h-4 accent-teal-600 rounded" />
+              <div>
+                <div class="font-extrabold text-slate-900">Auto-Backup on "Update History"</div>
+                <div class="text-[11px] text-slate-500">Immediately appends to Google Sheets whenever you click "Update History" in the Daily Kitchen tab.</div>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Live Backup Telemetry -->
+        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="font-bold text-slate-700">Backup Status:</span>
+            <span id="gsModalLastBackupInfo" class="text-slate-600 ml-1">Not backed up yet</span>
+          </div>
+          <button type="button" onclick="exportHistoryAndAccountsCSV()" class="text-teal-700 hover:underline font-bold cursor-pointer">
+            📥 Download Local CSV Backup
+          </button>
+        </div>
+      </div>
+
+      <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
+        <button type="button" onclick="backupToGoogleSheetNow(true)" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-teal-100 hover:bg-teal-200 text-teal-900 border border-teal-300 transition cursor-pointer">
+          📤 Save & Backup to Google Sheet Now
+        </button>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="closeGoogleSheetModal()" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-200 transition cursor-pointer">Close</button>
+          <button type="button" onclick="saveGoogleSheetConfig()" class="px-5 py-2 rounded-xl text-xs font-bold bg-teal-700 hover:bg-teal-800 text-white transition cursor-pointer">Save Backup Settings</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COPY MONTH MENU MODAL -->
+  <div id="copyMonthMenuModal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs hidden items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-3xl shadow-2xl border border-orange-200 max-w-md w-full overflow-hidden animate-modal">
+      <div class="px-6 py-4 bg-gradient-to-r from-orange-600 to-amber-600 text-white flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="text-xl">📋</span>
+          <div>
+            <h3 class="font-extrabold text-base">Copy Month Menu</h3>
+            <p class="text-[11px] text-orange-100">Choose target month &amp; year to copy into</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeCopyMonthMenuModal()" class="w-8 h-8 rounded-lg bg-white/15 hover:bg-white/25 flex items-center justify-center font-bold cursor-pointer">✕</button>
+      </div>
+      <div class="p-6 space-y-4 text-xs sm:text-sm text-slate-700">
+        <div class="p-3.5 rounded-2xl bg-orange-50/80 border border-orange-200/80 flex items-center justify-between">
+          <span class="font-semibold text-slate-600">Source Month:</span>
+          <span id="copyMonthSourceLabel" class="font-extrabold text-orange-900">October 2026</span>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="copyMonthTargetMonth" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Target Month</label>
+            <select id="copyMonthTargetMonth" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white font-bold text-slate-800 focus:outline-none focus:border-orange-500">
+              <option value="0">January</option>
+              <option value="1">February</option>
+              <option value="2">March</option>
+              <option value="3">April</option>
+              <option value="4">May</option>
+              <option value="5">June</option>
+              <option value="6">July</option>
+              <option value="7">August</option>
+              <option value="8">September</option>
+              <option value="9">October</option>
+              <option value="10">November</option>
+              <option value="11">December</option>
+            </select>
+          </div>
+          <div>
+            <label for="copyMonthTargetYear" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Target Year</label>
+            <input id="copyMonthTargetYear" type="number" min="2024" max="2035" value="2026" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white font-bold text-slate-800 focus:outline-none focus:border-orange-500" />
+          </div>
+        </div>
+        <p class="text-xs text-slate-500 leading-relaxed">
+          All daily meal plans (Breakfast, Lunch, Dinner, Special Orders, and Journey Prasad) from the source month will be copied day-by-day to your chosen target month.
+        </p>
+      </div>
+      <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-end gap-2">
+        <button type="button" onclick="closeCopyMonthMenuModal()" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-200 transition cursor-pointer">Cancel</button>
+        <button type="button" onclick="confirmCopyMonthMenu()" class="px-5 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-700 hover:to-amber-700 text-white shadow-xs transition cursor-pointer">📋 Copy Month Menu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- COPY DAY MENU MODAL -->
+  <div id="copyDayMenuModal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs hidden items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-3xl shadow-2xl border border-orange-200 max-w-md w-full overflow-hidden animate-modal">
+      <div class="px-6 py-4 bg-gradient-to-r from-orange-600 to-amber-600 text-white flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="text-xl">📅</span>
+          <div>
+            <h3 class="font-extrabold text-base">Copy Day's Menu to Another Date</h3>
+            <p class="text-[11px] text-orange-100">Copy all meals &amp; dishes to any date of any month</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeCopyDayMenuModal()" class="w-8 h-8 rounded-lg bg-white/15 hover:bg-white/25 flex items-center justify-center font-bold cursor-pointer">✕</button>
+      </div>
+      <div class="p-6 space-y-4 text-xs sm:text-sm text-slate-700">
+        <div class="p-3.5 rounded-2xl bg-orange-50/80 border border-orange-200/80 flex items-center justify-between">
+          <span class="font-semibold text-slate-600">Copy From Date:</span>
+          <span id="copyDaySourceLabel" class="font-extrabold text-orange-900">Sunday, Oct 4, 2026</span>
+        </div>
+        <div>
+          <label for="copyDayTargetDateInput" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Target Date (Any Month / Year)</label>
+          <input id="copyDayTargetDateInput" type="date" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white font-bold text-slate-800 focus:outline-none focus:border-orange-500" />
+        </div>
+        <p class="text-xs text-slate-500 leading-relaxed">
+          This will copy the entire day's menu (Breakfast, Lunch, Dinner, timings, fasting settings, and extra meals) to the selected target date.
+        </p>
+      </div>
+      <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-end gap-2">
+        <button type="button" onclick="closeCopyDayMenuModal()" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-200 transition cursor-pointer">Cancel</button>
+        <button type="button" onclick="confirmCopyDayMenu()" class="px-5 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-700 hover:to-amber-700 text-white shadow-xs transition cursor-pointer">📋 Copy to Selected Date</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================================================================= -->
+  <!-- MODAL: AI RECIPE IMPORTER (SCREENSHOT / PDF -> EDITABLE TABLE)    -->
+  <!-- ================================================================= -->
+  <div id="aiRecipeImportModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-3 sm:p-5 overflow-y-auto">
+    <div class="bg-white rounded-3xl shadow-2xl border border-slate-200 w-full max-w-6xl max-h-[92vh] flex flex-col overflow-hidden my-auto">
+      <!-- Modal Header -->
+      <div class="px-5 sm:px-6 py-4 bg-gradient-to-r from-indigo-600 via-violet-600 to-purple-600 text-white flex items-center justify-between gap-3 shrink-0">
+        <div>
+          <h3 class="text-lg sm:text-xl font-extrabold flex items-center gap-2">
+            <span>✨</span> <span>AI Recipe Importer (Screenshot / PDF)</span>
+          </h3>
+          <p class="text-xs text-indigo-100 mt-0.5">
+            Upload a recipe screenshot or PDF, review &amp; edit the extracted table, verify ingredient matches, and save directly to Recipes.
+          </p>
+        </div>
+        <button type="button" onclick="closeAiRecipeImportModal()" class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center text-lg font-bold transition">
+          ✕
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-5 sm:p-6 overflow-y-auto flex-1 space-y-5 bg-slate-50/70">
+
+        <!-- STEP 1: UPLOAD & EXTRACT -->
+        <div id="aiImportStep1" class="space-y-4">
+          <!-- Quick API Key Config Bar -->
+          <div id="aiModalApiBar" class="rounded-2xl border border-indigo-200 bg-indigo-50/70 p-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="text-sm font-bold text-indigo-950">🔑 Gemini API Connection</span>
+                <span id="aiModalApiStatusPill" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 border border-amber-200">
+                  Key Required
+                </span>
+              </div>
+              <button type="button" onclick="toggleAiModalApiInputs()" id="aiModalApiToggleBtn" class="text-xs font-semibold text-indigo-700 hover:underline">
+                Configure API Key &amp; Rate
+              </button>
+            </div>
+            <div id="aiModalApiInputsWrap" class="grid grid-cols-1 md:grid-cols-12 gap-3 mt-3 pt-3 border-t border-indigo-200/70">
+              <div class="md:col-span-5">
+                <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">Gemini API Key</label>
+                <div class="relative flex items-center">
+                  <input id="aiModalApiKeyInput" type="password" autocomplete="off" placeholder="Paste Gemini API key (AIzaSy...)" class="w-full px-3 py-2 pr-14 rounded-xl border border-slate-300 bg-white text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-400" />
+                  <button type="button" onclick="toggleAiApiKeyVisibility('aiModalApiKeyInput', this)" class="absolute right-2 px-1.5 py-0.5 text-[11px] font-semibold text-indigo-700 hover:bg-indigo-50 rounded">Show</button>
+                </div>
+              </div>
+              <div class="md:col-span-3">
+                <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">Model</label>
+                <select id="aiModalModelSelect" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-400">
+                  <option value="gemini-3.8-flash">gemini-3.8-flash</option>
+                  <option value="gemini-3.6-flash">gemini-3.6-flash</option>
+                  <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite</option>
+                </select>
+              </div>
+              <div class="md:col-span-2">
+                <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">New Item Rate (₹)</label>
+                <input id="aiModalDefaultRateInput" type="number" min="0" step="0.5" value="11" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-400" />
+              </div>
+              <div class="md:col-span-2 flex items-end">
+                <button type="button" onclick="saveAiConfigFromModal()" class="w-full px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs">
+                  Save Key
+                </button>
+              </div>
+              <p class="md:col-span-12 text-[11px] text-slate-600">
+                Get a free key at <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="text-indigo-700 underline font-semibold">aistudio.google.com/apikey</a>. Your live Ingredients list (<span id="aiModalLiveIngCount" class="font-bold text-slate-800">0</span> items) is automatically checked — no extra database access needed.
+              </p>
+            </div>
+          </div>
+
+          <!-- File Dropzone -->
+          <div id="aiDropzone" onclick="document.getElementById('aiRecipeFileInput').click()" ondragover="handleAiFileDragOver(event)" ondragleave="handleAiFileDragLeave(event)" ondrop="handleAiFileDrop(event)" class="cursor-pointer rounded-2xl border-2 border-dashed border-indigo-300 bg-white hover:bg-indigo-50/40 hover:border-indigo-500 transition p-8 text-center">
+            <input id="aiRecipeFileInput" type="file" accept="image/png,image/jpeg,image/webp,application/pdf" onchange="handleAiRecipeFileSelected(event)" class="hidden" />
+            <div class="text-4xl mb-2">📸 📄</div>
+            <div class="text-base font-bold text-slate-800">Click to upload or drag &amp; drop a Recipe Screenshot or PDF</div>
+            <p class="text-xs text-slate-500 mt-1">
+              Supports PNG, JPG, WEBP screenshots (e.g., Google Sheets tables) and PDF files up to 15 MB.
+            </p>
+            <div class="mt-3 inline-flex flex-wrap items-center justify-center gap-2 text-[11px] text-slate-600">
+              <span class="px-2.5 py-1 rounded-full bg-slate-100 border border-slate-200">Hindi + English in same step cell</span>
+              <span class="px-2.5 py-1 rounded-full bg-slate-100 border border-slate-200">Smart Alu / Aloo / Potato matching</span>
+              <span class="px-2.5 py-1 rounded-full bg-slate-100 border border-slate-200">Auto-adds missing items at ₹<span id="aiDropzoneRateBadge">11</span>/unit</span>
+            </div>
+          </div>
+
+          <!-- Selected File Preview -->
+          <div id="aiFilePreviewBox" class="hidden rounded-2xl border border-slate-200 bg-white p-4 flex flex-col sm:flex-row items-center gap-4">
+            <div id="aiFilePreviewThumb" class="w-28 h-24 rounded-xl bg-slate-100 border border-slate-200 flex items-center justify-center overflow-hidden shrink-0"></div>
+            <div class="flex-1 min-w-0 text-center sm:text-left">
+              <div id="aiFilePreviewName" class="text-sm font-bold text-slate-900 truncate"></div>
+              <div id="aiFilePreviewMeta" class="text-xs text-slate-500 mt-0.5"></div>
+            </div>
+            <button type="button" onclick="clearAiSelectedFile()" class="px-3 py-1.5 rounded-xl border border-slate-200 hover:bg-rose-50 hover:text-rose-700 hover:border-rose-200 text-xs font-semibold text-slate-600">
+              Remove File
+            </button>
+          </div>
+
+          <!-- Extraction Error Box -->
+          <div id="aiExtractErrorBox" class="hidden rounded-2xl border border-rose-200 bg-rose-50 p-4 text-xs sm:text-sm text-rose-800 font-medium"></div>
+
+          <!-- Extract CTA -->
+          <div class="flex flex-wrap items-center justify-end gap-3 pt-2">
+            <button type="button" onclick="closeAiRecipeImportModal()" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 font-semibold text-sm">
+              Cancel
+            </button>
+            <button type="button" id="aiExtractBtn" onclick="runAiRecipeExtraction()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white font-bold text-sm shadow-md flex items-center gap-2 disabled:opacity-50">
+              <span id="aiExtractBtnIcon">✨</span>
+              <span id="aiExtractBtnText">Extract Recipe with Gemini AI</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 2: EDITABLE CONFIRMATION TABLE & 3-CATEGORY MATCH SUMMARY -->
+        <div id="aiImportStep2" class="hidden space-y-5">
+          <!-- Top Bar: Source File + Re-upload -->
+          <div class="flex flex-wrap items-center justify-between gap-3 bg-white rounded-2xl border border-slate-200 px-4 py-3">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-bold">✓ Extracted</span>
+              <span id="aiReviewSourceName" class="text-xs sm:text-sm font-semibold text-slate-700 truncate"></span>
+            </div>
+            <button type="button" onclick="goBackToAiUploadStep()" class="px-3 py-1.5 rounded-xl border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-semibold">
+              ← Upload Different File
+            </button>
+          </div>
+
+          <!-- 3-CATEGORY INGREDIENT MATCH SUMMARY -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+            <!-- 1. Exact Matches -->
+            <div class="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-3.5">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-900">✅ Exact Matches</div>
+                <span id="aiMatchExactCount" class="px-2 py-0.5 rounded-full text-xs font-extrabold bg-emerald-200 text-emerald-950">0</span>
+              </div>
+              <div id="aiMatchExactList" class="text-xs text-emerald-900 space-y-1 max-h-28 overflow-y-auto"></div>
+            </div>
+
+            <!-- 2. Alternate Spelling / Language Matches -->
+            <div class="rounded-2xl border border-amber-200 bg-amber-50/80 p-3.5">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <div class="text-xs font-extrabold uppercase tracking-wider text-amber-900">🔄 Matched (Alt Spelling / Lang)</div>
+                <span id="aiMatchVariantCount" class="px-2 py-0.5 rounded-full text-xs font-extrabold bg-amber-200 text-amber-950">0</span>
+              </div>
+              <div id="aiMatchVariantList" class="text-xs text-amber-950 space-y-1 max-h-28 overflow-y-auto"></div>
+            </div>
+
+            <!-- 3. Unmatched — Will Auto-Add -->
+            <div class="rounded-2xl border border-rose-200 bg-rose-50/80 p-3.5">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <div class="text-xs font-extrabold uppercase tracking-wider text-rose-900">➕ Unmatched (Will Add New)</div>
+                <span id="aiMatchNewCount" class="px-2 py-0.5 rounded-full text-xs font-extrabold bg-rose-200 text-rose-950">0</span>
+              </div>
+              <div id="aiMatchNewList" class="text-xs text-rose-950 space-y-1 max-h-28 overflow-y-auto"></div>
+            </div>
+          </div>
+
+          <!-- Recipe Header Metadata (Editable) -->
+          <div class="rounded-2xl border border-slate-200 bg-white p-4 grid grid-cols-1 sm:grid-cols-12 gap-3.5">
+            <div class="sm:col-span-5">
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Recipe Name *</label>
+              <input id="aiDraftRecipeName" type="text" oninput="aiImportDraft.name = this.value" placeholder="e.g., Alu Bagan Badi" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-400" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Std Yield *</label>
+              <input id="aiDraftStdYield" type="number" min="0.1" step="0.1" oninput="aiImportDraft.stdYield = parseFloat(this.value) || 0" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-400" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Yield Unit</label>
+              <select id="aiDraftYieldUnit" onchange="handleAiDraftYieldUnitChange(this.value)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-semibold text-slate-800 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-400">
+                <option value="L">L (Litres)</option>
+                <option value="pcs">pcs (Pieces)</option>
+              </select>
+            </div>
+            <div class="sm:col-span-3">
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Std Serving / Person</label>
+              <div class="flex items-center gap-1.5">
+                <input id="aiDraftServingQty" type="number" min="1" step="1" oninput="aiImportDraft.servingQty = parseFloat(this.value) || 0" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-400" />
+                <span id="aiDraftServingUnitLabel" class="px-2.5 py-2 rounded-xl bg-slate-100 border border-slate-200 text-xs font-bold text-slate-700 shrink-0">ml</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Editable Recipe Steps & Ingredients Table -->
+          <div class="rounded-2xl border border-slate-200 bg-white overflow-hidden">
+            <div class="px-4 py-3 bg-slate-100/80 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h4 class="text-sm font-extrabold text-slate-800">Editable Recipe Preview Table</h4>
+                <p class="text-[11px] text-slate-500">
+                  Review ingredients, switch any match or placeholder rate, and edit Hindi + English cooking instructions in the same cell.
+                </p>
+              </div>
+              <button type="button" onclick="addAiDraftStep()" class="px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-bold">
+                + Add Step
+              </button>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
+                    <th class="px-3 py-2.5 w-14 text-center">Step</th>
+                    <th class="px-3 py-2.5 min-w-[430px]">Ingredients, Match Mapping &amp; Qty / Unit</th>
+                    <th class="px-3 py-2.5 min-w-[270px]">Cooking Process (Hindi &amp; English in Same Cell)</th>
+                    <th class="px-3 py-2.5 w-12 text-center">Del</th>
+                  </tr>
+                </thead>
+                <tbody id="aiDraftTableBody" class="divide-y divide-slate-200 text-xs"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Footer (Step 2) -->
+      <div id="aiImportStep2Footer" class="hidden px-5 sm:px-6 py-4 bg-white border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 shrink-0">
+        <div id="aiSaveFooterHint" class="text-xs text-slate-600 font-medium"></div>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button type="button" onclick="closeAiRecipeImportModal()" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 font-semibold text-sm">
+            Cancel
+          </button>
+          <button type="button" id="aiConfirmSaveRecipeBtn" onclick="confirmAndSaveAiImportedRecipe()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-bold text-sm shadow-md flex items-center gap-2">
+            <span>✅</span> <span id="aiConfirmSaveRecipeBtnText">Confirm &amp; Save Recipe</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 no-print pointer-events-none"></div>
+
+  <!-- ================================================================= -->
+  <!-- APPLICATION JAVASCRIPT                                            -->
+  <!-- ================================================================= -->
+  <script src="js/config-and-data.js"></script>
+  <script src="js/supabase-and-sync.js"></script>
+  <script src="js/backup-and-ui-utils.js"></script>
+  <script src="js/ingredients-and-recipes.js"></script>
+  <script src="js/menu-calendar.js"></script>
+  <script src="js/settings-and-uam.js"></script>
+  <script src="js/daily-kitchen.js"></script>
+  <script src="js/history.js"></script>
+  <script src="js/accounts.js"></script>
+  <script src="js/ai-importer.js"></script>
+  <script src="js/app-init.js"></script>
+</body>
+</html>
