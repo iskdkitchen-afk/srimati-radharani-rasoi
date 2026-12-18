@@ -1,0 +1,248 @@
+body {
+  font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
+  background-color: #fdfaf6;
+  color: #0f172a;
+  overflow-x: hidden;
+}
+.hindi-text {
+  font-family: 'Noto Sans Devanagari', 'Inter', sans-serif;
+  line-height: 1.65;
+}
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(241, 245, 249, 0.6);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Modern soft curved tables (Replaces harsh Excel gridlines) */
+.modern-table-wrap {
+  border-radius: 1rem;
+  border: 1px solid rgba(226, 232, 240, 0.95);
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 4px 20px -4px rgba(15, 23, 42, 0.04);
+  overflow: hidden;
+}
+.sheet-table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+}
+.sheet-table th, .sheet-table td {
+  border-bottom: 1px solid #f1f5f9;
+  border-right: 1px solid #f1f5f9;
+  padding: 10px 14px;
+  transition: background-color 0.18s ease;
+}
+.sheet-table th:last-child, .sheet-table td:last-child {
+  border-right: none;
+}
+.sheet-table tbody tr:last-child td {
+  border-bottom: none;
+}
+.sheet-table tbody tr:hover td {
+  background-color: rgba(255, 247, 237, 0.55);
+}
+
+/* Frosted glass surface so background Darshan shines softly through */
+.glass-card {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* Smooth Animations */
+@keyframes tabSlideFade {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.995);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+.animate-tab-in {
+  animation: tabSlideFade 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes rowSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+.animate-row-in {
+  animation: rowSlideIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes modalSpring {
+  0% {
+    opacity: 0;
+    transform: scale(0.94) translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+.animate-modal-in {
+  animation: modalSpring 0.26s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes popoverFade {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.animate-popover {
+  animation: popoverFade 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.hover-lift {
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease;
+}
+.hover-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px -5px rgba(234, 88, 12, 0.12), 0 4px 10px -3px rgba(15, 23, 42, 0.05);
+}
+
+/* Accordion smooth transition */
+.accordion-body {
+  transition: max-height 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+}
+
+/* Welcome Overlay Calligraphic & Devotional Animations */
+.welcome-calligraphy-verse {
+  font-family: 'Cormorant Garamond', 'Great Vibes', Georgia, serif;
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.38;
+  text-shadow: 0 4px 28px rgba(124, 45, 18, 0.45), 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+.welcome-calligraphy-swagat {
+  font-family: 'Cormorant Garamond', 'Great Vibes', Georgia, serif;
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.35;
+  text-shadow: 0 6px 32px rgba(124, 45, 18, 0.55), 0 2px 4px rgba(0, 0, 0, 0.35);
+}
+@keyframes welcomePetalFloat {
+  0% { transform: translateY(105vh) rotate(0deg); opacity: 0; }
+  15% { opacity: 0.65; }
+  85% { opacity: 0.65; }
+  100% { transform: translateY(-15vh) rotate(360deg); opacity: 0; }
+}
+.welcome-petal {
+  position: absolute;
+  pointer-events: none;
+  animation: welcomePetalFloat linear infinite;
+}
+
+/* Print Styling for A4 Landscape Kitchen Sheets (Tables + Recipes Never Cut Off, Cost Summary Only at End of Recipe) */
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 8mm;
+  }
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 10.5px !important;
+    overflow: visible !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  main {
+    max-width: 100% !important;
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .print-force-open {
+    display: block !important;
+    max-height: none !important;
+    opacity: 1 !important;
+  }
+  .modern-table-wrap, .overflow-x-auto {
+    overflow: visible !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    box-shadow: none !important;
+  }
+  .sheet-table {
+    width: 100% !important;
+    max-width: 100% !important;
+    table-layout: auto !important;
+    border-collapse: collapse !important;
+    font-size: 10px !important;
+  }
+  /* Prevent tfoot from repeating on every page of a multi-page recipe; only show at the very end of the recipe! */
+  .sheet-table tfoot, tfoot {
+    display: table-row-group !important;
+  }
+  .recipe-end-summary-row {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+  .a4-page-break {
+    page-break-after: always;
+    break-after: page;
+  }
+  .a4-avoid-break {
+    page-break-inside: auto;
+    break-inside: auto;
+  }
+  .sheet-table tr {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+  .sheet-table th, .sheet-table td {
+    border: 1px solid #cbd5e1 !important;
+    padding: 4px 6px !important;
+    word-break: break-word !important;
+    white-space: normal !important;
+  }
+  .sheet-table th {
+    min-width: 0 !important;
+  }
+  .sheet-table input, .sheet-table select {
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    padding: 0 !important;
+    width: auto !important;
+    min-width: 0 !important;
+  }
+}
